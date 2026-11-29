@@ -9,6 +9,7 @@
 #  warm_up and very_easy (for the youngest, no typing), easy, medium
 #  and hard. All five follow the day's theme.
 #  The days take turns: maths, chess, football, logic, maths, chess, …
+#  Days -3, -2 and -1 are practice days that open before December.
 #
 #  Each level can have:
 #    question:  the text shown to the player (required)
@@ -67,6 +68,144 @@
 year: 2026
 
 days:
+
+  # ===================================================================
+  #  Practice days before December: day -3 opens on 28 November,
+  #  day -2 on 29 November and day -1 on 30 November.
+  # ===================================================================
+
+  # -------------------------------------------------------------------
+  - day: -3
+    category: math
+    title: Order matters (practice)
+
+    warm_up:
+      question: |
+        How many teddies altogether?
+        🧸🧸 + 🧸🧸🧸
+      choices: ["4", "5", "6"]
+      answers: ["5"]
+      hint: "Count them all with your finger: 1, 2, 3…"
+
+    very_easy:
+      question: |
+        Read the word. Which picture is it?
+      word: BANANA
+      choices:
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Dauphin, picture: "🐬", hide_text: true }
+        - { text: Elephant, picture: "🐘", hide_text: true }
+      answers: ["Banana"]
+
+    easy:
+      question: |
+        What is $3 + 4 \times 2$?
+      answers: ["11"]
+      hint: Multiply before you add.
+
+    medium:
+      question: |
+        What is $(18 - 6) \div 3 + 2^3$?
+      answers: ["12"]
+      hint: Brackets first, then powers, then divide, then add.
+
+    hard:
+      question: |
+        What is $5 + 3 \times (2^4 - 10) \div 2$?
+      answers: ["14"]
+      hint: |
+        Inside the brackets first: $2^4 = 16$.
+
+  # -------------------------------------------------------------------
+  - day: -2
+    category: logic
+    title: Number pyramids (practice)
+
+    warm_up:
+      question: |
+        What comes next?
+        🟢 🟢 🔵 🟢 🟢 🔵 🟢 🟢 ❓
+      choices:
+        - { text: Green circle, picture: "🟢", hide_text: true }
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+        - { text: Red circle, picture: "🔴", hide_text: true }
+      answers: ["Blue circle"]
+
+    very_easy:
+      question: |
+        Which one is different?
+      choices:
+        - { text: Dog, picture: "🐶", hide_text: true }
+        - { text: Dog, picture: "🐶", hide_text: true }
+        - { text: Cat, picture: "🐱", hide_text: true }
+        - { text: Dog, picture: "🐶", hide_text: true }
+      answers: ["Cat"]
+      hint: "Three of them are the same."
+
+    easy:
+      question: |
+        Each brick is the sum of the two bricks underneath it.
+        What number goes at the top?
+        $$\begin{array}{ccccc} & & \boxed{\ ?\ } & & \\ & \boxed{8} & & \boxed{7} & \\ \boxed{3} & & \boxed{5} & & \boxed{2} \end{array}$$
+      answers: ["15"]
+      hint: Add the two bricks in the middle row.
+
+    medium:
+      question: |
+        Each brick is the sum of the two bricks underneath it.
+        What number is missing from the bottom row?
+        $$\begin{array}{ccccc} & & \boxed{24} & & \\ & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & \\ \boxed{4} & & \boxed{\ ?\ } & & \boxed{6} \end{array}$$
+      answers: ["7"]
+      hint: |
+        The middle number is used twice on the way up, so
+        $4 + ? + ? + 6 = 24$.
+
+    hard:
+      question: |
+        Each brick is the sum of the two bricks underneath it.
+        What number is missing from the bottom row?
+        $$\begin{array}{ccccccc} & & & \boxed{30} & & & \\ & & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & & \\ & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & \\ \boxed{2} & & \boxed{\ ?\ } & & \boxed{5} & & \boxed{1} \end{array}$$
+      answers: ["4"]
+      hint: Try a number, build the pyramid up, and see if you get 30. Too big or too small?
+
+  # -------------------------------------------------------------------
+  - day: -1
+    category: football
+    title: Warming up (practice)
+
+    warm_up:
+      question: |
+        Which country has this flag?
+      image: img/flags/norway.svg
+      choices: [Norway, Switzerland, Greece]
+      answers: ["Norway"]
+
+    very_easy:
+      question: |
+        This player wears number 10 for Brazil.
+        Who is he?
+      image: img/shirts/neymar.svg
+      choices: [Neymar, Haaland, Messi]
+      answers: ["Neymar"]
+
+    easy:
+      question: |
+        Which player is allowed to touch the ball with their hands
+        (in their own penalty area)?
+      answers: ["goalkeeper", "the goalkeeper", "goalie", "keeper", "the keeper", "goal keeper"]
+      hint: They wear different coloured clothes from the rest of the team.
+
+    medium:
+      question: |
+        In a league, how many points does a team get for winning a match?
+      answers: ["3", "three", "3 points"]
+      hint: A draw gives 1 point. A win is worth more!
+
+    hard:
+      question: |
+        Which country won the very first Women's World Cup, in China in 1991?
+      answers: ["USA", "United States", "the United States", "America", "United States of America", "the USA", "US"]
+      hint: They beat Norway 2–1 in the final.
 
   # -------------------------------------------------------------------
   - day: 1
@@ -442,11 +581,13 @@ days:
 
     warm_up:
       question: |
-        How many teddies altogether?
-        🧸🧸 + 🧸🧸🧸
-      choices: ["4", "5", "6"]
-      answers: ["5"]
-      hint: "Count them all with your finger: 1, 2, 3…"
+        Read the word. Which picture is it?
+      word: ELEPHANT
+      choices:
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Elephant, picture: "🐘", hide_text: true }
+        - { text: Dauphin, picture: "🐬", hide_text: true }
+      answers: ["Elephant"]
 
     very_easy:
       question: |
@@ -816,11 +957,13 @@ days:
 
     warm_up:
       question: |
-        How many balloons altogether?
-        🎈🎈🎈🎈🎈 + 🎈🎈🎈🎈
-      choices: ["8", "9", "10"]
-      answers: ["9"]
-      hint: "Count them all with your finger: 1, 2, 3…"
+        Read the word. Which picture is it?
+      word: DAUPHIN
+      choices:
+        - { text: Elephant, picture: "🐘", hide_text: true }
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Dauphin, picture: "🐬", hide_text: true }
+      answers: ["Dauphin"]
 
     very_easy:
       question: |
@@ -1249,30 +1392,6 @@ spare_days:
         Pythagoras: $a^2 + b^2 = c^2$.
 
   # -------------------------------------------------------------------
-  - day: 7   # (was day 7; change this number when you move it)
-    category: math
-    title: Order matters
-
-    easy:
-      question: |
-        What is $3 + 4 \times 2$?
-      answers: ["11"]
-      hint: Multiply before you add.
-
-    medium:
-      question: |
-        What is $(18 - 6) \div 3 + 2^3$?
-      answers: ["12"]
-      hint: Brackets first, then powers, then divide, then add.
-
-    hard:
-      question: |
-        What is $5 + 3 \times (2^4 - 10) \div 2$?
-      answers: ["14"]
-      hint: |
-        Inside the brackets first: $2^4 = 16$.
-
-  # -------------------------------------------------------------------
   - day: 13   # (was day 13; change this number when you move it)
     category: math
     title: Missing pieces
@@ -1298,37 +1417,6 @@ spare_days:
         $$\boxed{?}\,\boxed{?} \times 7 = 3\,\square\,3$$
       answers: ["49"]
       hint: For the answer to end in 3, what must the two-digit number end in? Look at the 7 times table.
-
-  # -------------------------------------------------------------------
-  - day: 15   # (was day 15; change this number when you move it)
-    category: math
-    title: Number pyramids
-
-    easy:
-      question: |
-        Each brick is the sum of the two bricks underneath it.
-        What number goes at the top?
-        $$\begin{array}{ccccc} & & \boxed{\ ?\ } & & \\ & \boxed{8} & & \boxed{7} & \\ \boxed{3} & & \boxed{5} & & \boxed{2} \end{array}$$
-      answers: ["15"]
-      hint: Add the two bricks in the middle row.
-
-    medium:
-      question: |
-        Each brick is the sum of the two bricks underneath it.
-        What number is missing from the bottom row?
-        $$\begin{array}{ccccc} & & \boxed{24} & & \\ & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & \\ \boxed{4} & & \boxed{\ ?\ } & & \boxed{6} \end{array}$$
-      answers: ["7"]
-      hint: |
-        The middle number is used twice on the way up, so
-        $4 + ? + ? + 6 = 24$.
-
-    hard:
-      question: |
-        Each brick is the sum of the two bricks underneath it.
-        What number is missing from the bottom row?
-        $$\begin{array}{ccccccc} & & & \boxed{30} & & & \\ & & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & & \\ & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & \\ \boxed{2} & & \boxed{\ ?\ } & & \boxed{5} & & \boxed{1} \end{array}$$
-      answers: ["4"]
-      hint: Try a number, build the pyramid up, and see if you get 30. Too big or too small?
 
   # -------------------------------------------------------------------
   - day: 17   # (was day 17; change this number when you move it)
@@ -1420,14 +1508,6 @@ spare_little_ones:
 
   - very_easy:
       question: |
-        This player wears number 10 for Brazil.
-        Who is he?
-      image: img/shirts/neymar.svg
-      choices: [Neymar, Haaland, Messi]
-      answers: ["Neymar"]
-
-  - very_easy:
-      question: |
         This player wears number 9 for Poland.
         Who is he?
       image: img/shirts/lewandowski.svg
@@ -1441,13 +1521,6 @@ spare_little_ones:
       image: img/shirts/kane.svg
       choices: [Kane, Modrić, Neymar]
       answers: ["Kane"]
-
-  - warm_up:
-      question: |
-        Which country has this flag?
-      image: img/flags/norway.svg
-      choices: [Norway, Switzerland, Greece]
-      answers: ["Norway"]
 
   - warm_up:
       question: |
@@ -1527,33 +1600,10 @@ spare_little_ones:
         - { text: Greece, picture: "img/flags/greece.svg", hide_text: true }
       answers: ["Brazil"]
 
-  - very_easy:
+  - warm_up:
       question: |
-        Read the word. Which picture is it?
-      word: ELEPHANT
-      choices:
-        - { text: Banana, picture: "🍌", hide_text: true }
-        - { text: Elephant, picture: "🐘", hide_text: true }
-        - { text: Dauphin, picture: "🐬", hide_text: true }
-      answers: ["Elephant"]
-
-  - very_easy:
-      question: |
-        Read the word. Which picture is it?
-      word: DAUPHIN
-      choices:
-        - { text: Elephant, picture: "🐘", hide_text: true }
-        - { text: Banana, picture: "🍌", hide_text: true }
-        - { text: Dauphin, picture: "🐬", hide_text: true }
-      answers: ["Dauphin"]
-
-  - very_easy:
-      question: |
-        Read the word. Which picture is it?
-      word: BANANA
-      choices:
-        - { text: Banana, picture: "🍌", hide_text: true }
-        - { text: Dauphin, picture: "🐬", hide_text: true }
-        - { text: Elephant, picture: "🐘", hide_text: true }
-      answers: ["Banana"]
-
+        How many balloons altogether?
+        🎈🎈🎈🎈🎈 + 🎈🎈🎈🎈
+      choices: ["8", "9", "10"]
+      answers: ["9"]
+      hint: "Count them all with your finger: 1, 2, 3…"

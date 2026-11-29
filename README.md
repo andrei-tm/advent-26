@@ -53,6 +53,18 @@ You can edit `questions.yaml` straight on github.com (open the file and click
 the pencil). The site updates about a minute after you save. If something is
 wrong in the file, the page shows a message saying which line.
 
+## Practice days
+
+Days -3, -2 and -1 are practice doors that open on 28, 29 and 30 November,
+shown above the December calendar.
+
+## After changing app.js or style.css
+
+Phones keep old copies of these two files for a few minutes. In `index.html`,
+raise the `?v=` number on both lines (for example `?v=3` to `?v=4`) so
+everyone gets the new version straight away. Changes to `questions.yaml`
+don't need this.
+
 ## Testing a day early
 
 Doors open at midnight (your own time) on their date. To see any day now, add

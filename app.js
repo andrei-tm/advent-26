@@ -46,6 +46,11 @@ const DOOR_ORDER = [
   10, 22, 5, 17, 8, 14,
 ];
 
+// Practice days before December: day -1 opens on 30 November,
+// day -2 on 29 November and day -3 on 28 November.
+const PRACTICE_DAYS = [-3, -2, -1];
+const ALL_DAYS = [...PRACTICE_DAYS, ...Array.from({ length: 24 }, (_, i) => i + 1)];
+
 // Where the chess piece pictures live (in this repo).
 const PIECE_THEME = 'img/pieces/{piece}.svg';
 
@@ -111,8 +116,11 @@ function markSolved(year, day, level) {
 // ---------------------------------------------------------------------
 
 // Door N opens at midnight (the player's own time zone) on N December.
+// Practice days count back from 1 December: day -1 is 30 November.
 function unlockDate(year, day) {
-  return new Date(year, 11, day); // months count from 0, so 11 = December
+  // months count from 0, so 11 = December; JavaScript turns
+  // "0 December" into 30 November by itself.
+  return new Date(year, 11, day > 0 ? day : day + 1);
 }
 
 function isUnlocked(year, day) {
@@ -121,7 +129,8 @@ function isUnlocked(year, day) {
 
 function isToday(year, day) {
   const now = new Date();
-  return now.getFullYear() === year && now.getMonth() === 11 && now.getDate() === day;
+  const d = unlockDate(year, day);
+  return now.getFullYear() === d.getFullYear() && now.getMonth() === d.getMonth() && now.getDate() === d.getDate();
 }
 
 // ---------------------------------------------------------------------
@@ -190,12 +199,27 @@ function renderCalendar(data) {
   if (!PREVIEW && new Date() < firstDoor) {
     const daysLeft = Math.ceil((firstDoor - new Date()) / 86400000);
     app.append(el('p', 'countdown',
-      `The first door opens in ${daysLeft} day${daysLeft === 1 ? '' : 's'}.`));
+      `Door 1 opens in ${daysLeft} day${daysLeft === 1 ? '' : 's'}. Warm up with the practice days!`));
+  }
+
+  // Practice doors first, if there are any
+  const practice = PRACTICE_DAYS.filter((d) => data.byDay[d]);
+  if (practice.length) {
+    app.append(el('h2', 'calendar-heading', 'Practice days'));
+    const row = el('div', 'calendar calendar--practice');
+    for (const day of practice) row.append(renderDoor(data, day));
+    app.append(row);
+    app.append(el('h2', 'calendar-heading', 'December'));
   }
 
   const grid = el('div', 'calendar');
+  for (const day of DOOR_ORDER) grid.append(renderDoor(data, day));
+  app.append(grid);
+}
 
-  for (const day of DOOR_ORDER) {
+// One door on the calendar.
+function renderDoor(data, day) {
+  {
     const entry = data.byDay[day];
     const open = isUnlocked(data.year, day);
 
@@ -231,10 +255,8 @@ function renderCalendar(data) {
       door.setAttribute('aria-label', `Day ${day}, ${solvedCount} solved`);
     }
 
-    grid.append(door);
+    return door;
   }
-
-  app.append(grid);
 }
 
 // ---------------------------------------------------------------------
@@ -253,14 +275,17 @@ function renderDay(data, day) {
   back.href = linkTo(null);
   nav.append(back);
   const arrows = el('span', 'day-arrows');
-  if (day > 1) {
-    const prev = el('a', 'button button--ghost', '‹ Day ' + (day - 1));
-    prev.href = linkTo(day - 1);
+  const at = ALL_DAYS.indexOf(day);
+  const before = ALL_DAYS[at - 1];
+  const after = ALL_DAYS[at + 1];
+  if (before !== undefined) {
+    const prev = el('a', 'button button--ghost', '‹ Day ' + before);
+    prev.href = linkTo(before);
     arrows.append(prev);
   }
-  if (day < 24) {
-    const next = el('a', 'button button--ghost', 'Day ' + (day + 1) + ' ›');
-    next.href = linkTo(day + 1);
+  if (after !== undefined) {
+    const next = el('a', 'button button--ghost', 'Day ' + after + ' ›');
+    next.href = linkTo(after);
     arrows.append(next);
   }
   nav.append(arrows);
@@ -752,7 +777,7 @@ async function loadQuestions() {
   };
   for (const entry of (raw && raw.days) || []) {
     const day = Number(entry && entry.day);
-    if (day >= 1 && day <= 24) data.byDay[day] = entry;
+    if (ALL_DAYS.includes(day)) data.byDay[day] = entry;
   }
   return data;
 }
@@ -777,8 +802,8 @@ async function start() {
   }
 
   const day = Number(DAY_PARAM);
-  if (!Number.isInteger(day) || day < 1 || day > 24) {
-    showError('There is no such door', 'Pick a day from 1 to 24.');
+  if (!ALL_DAYS.includes(day)) {
+    showError('There is no such door', 'Pick a day from 1 to 24 (or a practice day: -3, -2 or -1).');
     return;
   }
   document.title = `Day ${day} · Advent Puzzles ${data.year}`;
