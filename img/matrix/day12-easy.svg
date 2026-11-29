@@ -16,7 +16,6 @@
 <rect x="120" y="224" width="96" height="96" rx="10" fill="#fff" stroke="#d9d0bd" stroke-width="2"/>
 <polygon points="134.0,272.0 164.6,244.8 164.6,261.8 202.0,261.8 202.0,282.2 164.6,282.2 164.6,299.2" fill="#2e9e5b" stroke="#2e9e5b" stroke-width="2" stroke-linejoin="round"/>
 <rect x="224" y="224" width="96" height="96" rx="10" fill="#fff4cf" stroke="#e7b84a" stroke-width="2.5" stroke-dasharray="6 5"/><text x="272.0" y="288.0" text-anchor="middle" font-size="46" font-weight="700" fill="#c9952b" font-family="Georgia, serif">?</text>
-<text x="168.0" y="344" text-anchor="middle" font-size="16" font-weight="700" fill="#5b6475" font-family="Nunito, system-ui, sans-serif">Which one goes in the ? square</text>
 <rect x="16" y="354" width="96" height="96" rx="10" fill="#fff" stroke="#d9d0bd" stroke-width="2"/>
 <polygon points="98.0,402.0 67.4,429.2 67.4,412.2 30.0,412.2 30.0,391.8 67.4,391.8 67.4,374.8" fill="#2e9e5b" stroke="#2e9e5b" stroke-width="2" stroke-linejoin="round"/>
 <text x="64.0" y="471" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2433" font-family="Nunito, system-ui, sans-serif">A</text>

@@ -27,7 +27,6 @@
 <polygon points="186.0,272.8 198.3,279.9 198.3,294.1 186.0,301.2 173.7,294.1 173.7,279.9" fill="#ef8a24" stroke="#ef8a24" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="168.0,241.8 180.3,248.9 180.3,263.1 168.0,270.2 155.7,263.1 155.7,248.9" fill="#ef8a24" stroke="#ef8a24" stroke-width="2" stroke-linejoin="round"/>
 <rect x="224" y="224" width="96" height="96" rx="10" fill="#fff4cf" stroke="#e7b84a" stroke-width="2.5" stroke-dasharray="6 5"/><text x="272.0" y="288.0" text-anchor="middle" font-size="46" font-weight="700" fill="#c9952b" font-family="Georgia, serif">?</text>
-<text x="168.0" y="344" text-anchor="middle" font-size="16" font-weight="700" fill="#5b6475" font-family="Nunito, system-ui, sans-serif">Which one goes in the ? square</text>
 <rect x="16" y="354" width="96" height="96" rx="10" fill="#fff" stroke="#d9d0bd" stroke-width="2"/>
 <polygon points="46.0,369.8 58.3,376.9 58.3,391.1 46.0,398.2 33.7,391.1 33.7,376.9" fill="#ef8a24" stroke="#ef8a24" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="82.0,369.8 94.3,376.9 94.3,391.1 82.0,398.2 69.7,391.1 69.7,376.9" fill="#ef8a24" stroke="#ef8a24" stroke-width="2" stroke-linejoin="round"/>

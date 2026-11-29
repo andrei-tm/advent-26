@@ -24,7 +24,6 @@
 <polygon points="168.0,234.0 206.0,272.0 168.0,310.0 130.0,272.0" fill="#fff" stroke="#24324a" stroke-width="4" stroke-linejoin="round"/>
 <polygon points="168.0,260.3 179.8,280.8 156.2,280.8" fill="#d64541" stroke="#d64541" stroke-width="2" stroke-linejoin="round"/>
 <rect x="224" y="224" width="96" height="96" rx="10" fill="#fff4cf" stroke="#e7b84a" stroke-width="2.5" stroke-dasharray="6 5"/><text x="272.0" y="288.0" text-anchor="middle" font-size="46" font-weight="700" fill="#c9952b" font-family="Georgia, serif">?</text>
-<text x="168.0" y="344" text-anchor="middle" font-size="16" font-weight="700" fill="#5b6475" font-family="Nunito, system-ui, sans-serif">Which one goes in the ? square</text>
 <rect x="16" y="354" width="96" height="96" rx="10" fill="#fff" stroke="#d9d0bd" stroke-width="2"/>
 <polygon points="64.0,364.0 102.0,402.0 64.0,440.0 26.0,402.0" fill="#fff" stroke="#24324a" stroke-width="4" stroke-linejoin="round"/>
 <circle cx="64.0" cy="402.0" r="11.7" fill="#d64541" stroke="#d64541" stroke-width="2" stroke-linejoin="round"/>

@@ -163,7 +163,7 @@ def render(grid, options):
             parts.append(frame(x, y))
             parts.append(cell_svg(c, x, y))
     y1 = y0 + GRID + 34
-    parts.append(f'<text x="{WIDTH / 2}" y="{y1 - 10}" text-anchor="middle" font-size="16" font-weight="700" fill="#5b6475" font-family="Nunito, system-ui, sans-serif">Which one goes in the ? square</text>')
+    # (no caption here: the question text says what to do, in either language)
     for i, c in enumerate(options):
         x = PAD + (i % 3) * (CELL + GAP)
         y = y1 + (i // 3) * (CELL + 30)

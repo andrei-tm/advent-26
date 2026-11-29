@@ -53,6 +53,14 @@ You can edit `questions.yaml` straight on github.com (open the file and click
 the pencil). The site updates about a minute after you save. If something is
 wrong in the file, the page shows a message saying which line.
 
+## German and English
+
+The site is in German by default, with a DE / EN switch at the top (or add
+`?lang=en` to the address). In `questions.yaml`, each English text has a
+German twin ending in `_de` (`question_de:`, `hint_de:`, `title_de:`,
+`word_de:`, `answers_de:`, and `de:` on choices). Chess answers accept
+German letters (K, D, T, L, S) as well as English ones (K, Q, R, B, N).
+
 ## Practice days
 
 Days -3, -2 and -1 are practice doors that open on 28, 29 and 30 November,

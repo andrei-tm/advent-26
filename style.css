@@ -65,6 +65,14 @@ a { color: inherit; }
 .site-title span { color: var(--gold); }
 .site-tagline { margin: 4px 0 0; opacity: .8; }
 
+.lang-switch { display: flex; justify-content: flex-end; gap: 4px; margin: -16px 0 8px; }
+.lang-button {
+  font: inherit; font-weight: 700; font-size: .85rem;
+  padding: 3px 10px; border-radius: 99px; cursor: pointer;
+  border: 2px solid rgba(255,255,255,.3); background: transparent; color: var(--cream);
+}
+.lang-button--on { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
 .site-footer {
   text-align: center;
   font-size: .85rem;
@@ -154,7 +162,7 @@ a.door:focus-visible { border-color: var(--gold); }
 .door--empty { background: rgba(255,255,255,.12); }
 .door--today { border-color: var(--gold); border-style: solid; }
 .door--today::after {
-  content: 'Today';
+  content: attr(data-today);
   position: absolute;
   top: -10px;
   background: var(--gold);
