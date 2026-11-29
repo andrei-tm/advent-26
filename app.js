@@ -18,9 +18,10 @@
 // ---------------------------------------------------------------------
 
 // The levels, in the order they appear on a day's page.
-// very_easy is for the youngest players (picture answers, no typing).
-const LEVELS = ['very_easy', 'easy', 'medium', 'hard'];
-const LEVEL_NAMES = { very_easy: 'Very easy', easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+// warm_up and very_easy are for the youngest players (tap, no typing).
+const LEVELS = ['warm_up', 'very_easy', 'easy', 'medium', 'hard'];
+const LEVEL_NAMES = { warm_up: 'Warm-up', very_easy: 'Very easy', easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+const LITTLE_LEVELS = ['warm_up', 'very_easy'];
 
 // How each category looks. Add a line here to invent a new category.
 const CATEGORIES = {
@@ -30,8 +31,7 @@ const CATEGORIES = {
   football: { label: 'Football', icon: '⚽' },
 };
 
-// Extra topics a single level can show with "topic:" (used by very_easy,
-// whose theme doesn't have to match the rest of the day).
+// Extra topics a single level can show with "topic:" (optional).
 const TOPICS = {
   ...CATEGORIES,
   reading: { label: 'Reading', icon: '📖' },
@@ -355,7 +355,11 @@ function renderLevel(data, day, level, q) {
   }
 
   // Optional chess board. The little ones don't need "White to move".
-  if (q.fen) card.append(renderBoard(String(q.fen).trim(), level !== 'very_easy'));
+  // squares: [e1, e8] colours those squares; mark: d4 puts a star on one.
+  if (q.fen || q.squares || q.mark) {
+    const fen = q.fen ? String(q.fen).trim() : '8/8/8/8/8/8/8/8 w - - 0 1';
+    card.append(renderBoard(fen, !LITTLE_LEVELS.includes(level) && !q.squares, q.squares, q.mark));
+  }
 
   // Optional picture
   if (q.image) {
@@ -373,7 +377,7 @@ function renderLevel(data, day, level, q) {
   function win() {
     markSolved(data.year, day, level);
     card.classList.add('level--solved');
-    feedback.textContent = level === 'very_easy' ? 'Yes! Well done! 🎉⭐' : 'Correct! Well done! 🎉';
+    feedback.textContent = LITTLE_LEVELS.includes(level) ? 'Yes! Well done! 🎉⭐' : 'Correct! Well done! 🎉';
     feedback.className = 'feedback feedback--right';
     document.querySelector('.day-cheer').hidden = !allSolved(data, day);
   }
@@ -669,7 +673,7 @@ function renderDots(points, close, alreadySolved, onDone) {
 // Every board on the page, so we can resize them when the window changes.
 const boards = [];
 
-function renderBoard(fen, showTurn = true) {
+function renderBoard(fen, showTurn = true, squares = null, mark = null) {
   const wrap = el('div', 'board-wrap');
 
   if (!window.Chess || !window.Chessboard) {
@@ -693,19 +697,34 @@ function renderBoard(fen, showTurn = true) {
 
   // chessboard.js needs the element to be on the page before drawing,
   // so we draw it right after this function returns.
+  // Colour some squares (chessboard.js redraws squares on resize, so this
+  // runs again every time).
+  function paint() {
+    for (const sq of squares || []) {
+      const node = boardDiv.querySelector('.square-' + String(sq).toLowerCase().trim());
+      if (node) node.classList.add('sq-lit');
+    }
+    if (mark) {
+      const node = boardDiv.querySelector('.square-' + String(mark).toLowerCase().trim());
+      if (node) node.classList.add('sq-mark');
+    }
+  }
+
   requestAnimationFrame(() => {
-    boards.push(Chessboard(boardDiv, {
+    const board = Chessboard(boardDiv, {
       position: fen,
       orientation: whiteToMove ? 'white' : 'black', // show it from the mover's side
       pieceTheme: PIECE_THEME,
       showNotation: true,
-    }));
+    });
+    boards.push({ board, paint });
+    paint();
   });
 
   return wrap;
 }
 
-window.addEventListener('resize', () => boards.forEach((b) => b.resize()));
+window.addEventListener('resize', () => boards.forEach((b) => { b.board.resize(); b.paint(); }));
 
 // ---------------------------------------------------------------------
 // Loading questions.yaml and starting up

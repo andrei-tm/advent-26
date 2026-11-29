@@ -5,8 +5,9 @@
 #  HOW TO ADD A DAY
 #  ----------------
 #  Copy one of the days below, change the "day:" number (1 to 24),
-#  and edit the questions. Each day has four levels:
-#  very_easy (for the youngest), easy, medium and hard.
+#  and edit the questions. Each day has five levels:
+#  warm_up and very_easy (for the youngest, no typing), easy, medium
+#  and hard. All five follow the day's theme.
 #  The days take turns: maths, chess, football, logic, maths, chess, …
 #
 #  Each level can have:
@@ -19,11 +20,8 @@
 #    fen:       a chess position to draw as a board (optional)
 #    image:     a picture from the img/ folder, e.g. img/pitch.svg (optional)
 #
-#  EXTRAS FOR THE VERY EASY LEVEL (they work on any level)
-#  -------------------------------------------------------
-#    topic:     a little label on the card: math, chess, football,
-#               logic, reading or shapes. The very easy puzzle can have
-#               a different topic from the rest of the day.
+#  EXTRAS FOR THE LITTLE ONES' LEVELS (they work on any level)
+#  -----------------------------------------------------------
 #    choices:   big buttons to tap instead of typing. Plain words:
 #                 choices: [Messi, Haaland, Neymar]
 #               or pictures (an emoji, or a file in img/):
@@ -45,6 +43,8 @@
 #               in order. Tap them 1, 2, 3, … and the choices appear
 #               when the picture is finished. Add "close: false" if the
 #               last dot shouldn't join back to dot 1.
+#    squares:   colour squares on an empty chess board: [e1, e8]
+#    mark:      put a star on one square, e.g. mark: d4
 #
 #  TIPS
 #  ----
@@ -73,14 +73,24 @@ days:
     category: math
     title: Warm-up sums
 
-    very_easy:
-      topic: math
+    warm_up:
       question: |
         How many apples altogether?
         🍎🍎🍎🍎 + 🍎🍎
       choices: ["5", "6", "7"]
       answers: ["6"]
       hint: "Count them all with your finger: 1, 2, 3…"
+
+    very_easy:
+      question: |
+        Join the dots from 1 to 10. What did you draw?
+      dots: [[50, 6], [61, 37], [94, 38], [68, 58], [77, 89], [50, 71], [23, 89], [32, 58], [6, 38], [39, 37]]
+      choices:
+        - { text: House, picture: "🏠" }
+        - { text: Star, picture: "⭐" }
+        - { text: Fish, picture: "🐟" }
+      answers: ["Star"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…
 
     easy:
       question: |
@@ -109,8 +119,7 @@ days:
     category: chess
     title: Checkmate!
 
-    very_easy:
-      topic: chess
+    warm_up:
       question: |
         Look at the board! Some pieces are missing.
         Which ones?
@@ -120,7 +129,18 @@ days:
         - { text: Knight, picture: "img/pieces/wN.svg" }
         - { text: Rook, picture: "img/pieces/wR.svg" }
       answers: ["Knight"]
-      hint: Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king.
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
+
+    very_easy:
+      question: |
+        At the start of a game, one kind of piece stands on the coloured squares. Which one?
+      squares: [e1, e8]
+      choices:
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+        - { text: King, picture: "img/pieces/wK.svg" }
+        - { text: Pawn, picture: "img/pieces/wP.svg" }
+      answers: ["King"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
 
     easy:
       question: |
@@ -149,8 +169,14 @@ days:
     category: football
     title: Kick-off
 
+    warm_up:
+      question: |
+        Which country has this flag?
+      image: img/flags/brazil.svg
+      choices: [Argentina, Brazil, Italy]
+      answers: ["Brazil"]
+
     very_easy:
-      topic: football
       question: |
         This player wears number 10 for Argentina.
         Who is he?
@@ -182,8 +208,17 @@ days:
     category: logic
     title: Number grids
 
+    warm_up:
+      question: |
+        What comes next?
+        🔴 🔵 🔴 🔵 🔴 ❓
+      choices:
+        - { text: Red circle, picture: "🔴", hide_text: true }
+        - { text: Green circle, picture: "🟢", hide_text: true }
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+      answers: ["Blue circle"]
+
     very_easy:
-      topic: reading
       question: |
         Find the word ERIC! Tap its letters.
       wordsearch:
@@ -221,16 +256,24 @@ days:
     category: math
     title: What comes next?
 
-    very_easy:
-      topic: shapes
+    warm_up:
       question: |
-        What comes next?
-        🔴 🔵 🔴 🔵 🔴 ❓
+        How many stars altogether?
+        ⭐⭐⭐ + ⭐⭐⭐⭐⭐
+      choices: ["7", "8", "9"]
+      answers: ["8"]
+      hint: "Count them all with your finger: 1, 2, 3…"
+
+    very_easy:
+      question: |
+        Join the dots from 1 to 11. What did you draw?
+      dots: [[50, 6], [94, 44], [78, 52], [78, 94], [60, 94], [60, 66], [40, 66], [40, 94], [22, 94], [22, 52], [6, 44]]
       choices:
-        - { text: Red circle, picture: "🔴", hide_text: true }
-        - { text: Green circle, picture: "🟢", hide_text: true }
-        - { text: Blue circle, picture: "🔵", hide_text: true }
-      answers: ["Blue circle"]
+        - { text: Boat, picture: "⛵" }
+        - { text: Tree, picture: "🌲" }
+        - { text: House, picture: "🏠" }
+      answers: ["House"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…
 
     easy:
       question: |
@@ -258,17 +301,28 @@ days:
     category: chess
     title: Forks
 
-    very_easy:
-      topic: math
+    warm_up:
       question: |
-        Join the dots from 1 to 10. What did you draw?
-      dots: [[50, 6], [61, 37], [94, 38], [68, 58], [77, 89], [50, 71], [23, 89], [32, 58], [6, 38], [39, 37]]
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: rnbq1bnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQ1BNR w - - 0 1
       choices:
-        - { text: House, picture: "🏠" }
-        - { text: Star, picture: "⭐" }
-        - { text: Tree, picture: "🎄" }
-      answers: ["Star"]
-      hint: Start at the red dot (number 1), then tap 2, 3, 4…
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+        - { text: Pawn, picture: "img/pieces/wP.svg" }
+        - { text: King, picture: "img/pieces/wK.svg" }
+      answers: ["King"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
+
+    very_easy:
+      question: |
+        At the start of a game, one kind of piece stands on the coloured squares. Which one?
+      squares: [a2, b2, c2, d2, e2, f2, g2, h2, a7, b7, c7, d7, e7, f7, g7, h7]
+      choices:
+        - { text: Pawn, picture: "img/pieces/wP.svg" }
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+      answers: ["Pawn"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
 
     easy:
       question: |
@@ -298,16 +352,20 @@ days:
     category: football
     title: World Cup stories
 
-    very_easy:
-      topic: reading
+    warm_up:
       question: |
-        Read the word. Which picture is it?
-      word: ELEPHANT
-      choices:
-        - { text: Banana, picture: "🍌", hide_text: true }
-        - { text: Elephant, picture: "🐘", hide_text: true }
-        - { text: Dauphin, picture: "🐬", hide_text: true }
-      answers: ["Elephant"]
+        Which country has this flag?
+      image: img/flags/italy.svg
+      choices: [Italy, France, Romania]
+      answers: ["Italy"]
+
+    very_easy:
+      question: |
+        This player wears number 10 for France.
+        Who is he?
+      image: img/shirts/mbappe.svg
+      choices: [Lewandowski, Lamine Yamal, Mbappé]
+      answers: ["Mbappé"]
 
     easy:
       question: |
@@ -333,13 +391,28 @@ days:
     category: logic
     title: Shape grids
 
-    very_easy:
-      topic: football
+    warm_up:
       question: |
-        Which country has this flag?
-      image: img/flags/switzerland.svg
-      choices: [France, Switzerland, Romania]
-      answers: ["Switzerland"]
+        Which one goes in the ❓ square?
+        🔴 🔵 🟢
+        🔴 🔵 🟢
+        🔴 🔵 ❓
+      choices:
+        - { text: Green circle, picture: "🟢", hide_text: true }
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+        - { text: Green square, picture: "🟩", hide_text: true }
+      answers: ["Green circle"]
+
+    very_easy:
+      question: |
+        Which one is different?
+      choices:
+        - { text: Apple, picture: "🍎", hide_text: true }
+        - { text: Apple, picture: "🍎", hide_text: true }
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Apple, picture: "🍎", hide_text: true }
+      answers: ["Banana"]
+      hint: "Three of them are the same."
 
     easy:
       question: |
@@ -367,18 +440,24 @@ days:
     category: math
     title: Story problems
 
-    very_easy:
-      topic: chess
+    warm_up:
       question: |
-        Look at the board! Some pieces are missing.
-        Which ones?
-      fen: rnbq1bnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQ1BNR w - - 0 1
+        How many teddies altogether?
+        🧸🧸 + 🧸🧸🧸
+      choices: ["4", "5", "6"]
+      answers: ["5"]
+      hint: "Count them all with your finger: 1, 2, 3…"
+
+    very_easy:
+      question: |
+        Join the dots from 1 to 12. What did you draw?
+      dots: [[8, 50], [20, 32], [40, 22], [60, 24], [74, 36], [92, 20], [86, 50], [92, 80], [74, 64], [60, 76], [40, 78], [20, 68]]
       choices:
-        - { text: Queen, picture: "img/pieces/wQ.svg" }
-        - { text: Pawn, picture: "img/pieces/wP.svg" }
-        - { text: King, picture: "img/pieces/wK.svg" }
-      answers: ["King"]
-      hint: Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king.
+        - { text: Fish, picture: "🐟" }
+        - { text: Star, picture: "⭐" }
+        - { text: Heart, picture: "❤️" }
+      answers: ["Fish"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…
 
     easy:
       question: |
@@ -406,17 +485,29 @@ days:
     category: chess
     title: Checkmate in one
 
-    very_easy:
-      topic: reading
+    warm_up:
       question: |
-        Find the word MAMA! Tap its letters.
-      wordsearch:
-        word: MAMA
-        grid:
-          - R V G F
-          - A G C R
-          - M A M A
-          - G V G L
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w - - 0 1
+      choices:
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+      answers: ["Queen"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
+
+    very_easy:
+      question: |
+        A piece on the ⭐ square can move to all the coloured squares. Which piece is it?
+      mark: d4
+      squares: [b3, b5, c2, c6, e2, e6, f3, f5]
+      choices:
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+      answers: ["Knight"]
+      hint: "Rooks go straight, bishops go on the diagonals, knights jump in an L."
 
     easy:
       question: |
@@ -446,14 +537,20 @@ days:
     category: football
     title: Rules of the game
 
-    very_easy:
-      topic: math
+    warm_up:
       question: |
-        How many stars altogether?
-        ⭐⭐⭐ + ⭐⭐⭐⭐⭐
-      choices: ["7", "8", "9"]
-      answers: ["8"]
-      hint: "Count them all with your finger: 1, 2, 3…"
+        Which country has this flag?
+      image: img/flags/romania.svg
+      choices: [France, Spain, Romania]
+      answers: ["Romania"]
+
+    very_easy:
+      question: |
+        This player wears number 9 for Norway.
+        Who is he?
+      image: img/shirts/haaland.svg
+      choices: [Haaland, Messi, Modrić]
+      answers: ["Haaland"]
 
     easy:
       question: |
@@ -480,14 +577,28 @@ days:
     category: logic
     title: Turning and changing
 
-    very_easy:
-      topic: football
+    warm_up:
       question: |
-        This player wears number 7 for Portugal.
-        Who is he?
-      image: img/shirts/ronaldo.svg
-      choices: [Cristiano Ronaldo, Mbappé, Messi]
-      answers: ["Cristiano Ronaldo"]
+        Which one goes in the ❓ square?
+        🟥 🟥 🟥
+        🟦 🟦 🟦
+        🟩 🟩 ❓
+      choices:
+        - { text: Blue square, picture: "🟦", hide_text: true }
+        - { text: Green square, picture: "🟩", hide_text: true }
+        - { text: Green circle, picture: "🟢", hide_text: true }
+      answers: ["Green square"]
+
+    very_easy:
+      question: |
+        Find the word MAMA! Tap its letters.
+      wordsearch:
+        word: MAMA
+        grid:
+          - R V G F
+          - A G C R
+          - M A M A
+          - G V G L
 
     easy:
       question: |
@@ -517,16 +628,26 @@ days:
     category: math
     title: Powers and primes
 
-    very_easy:
-      topic: reading
+    warm_up:
       question: |
-        Read the word. Which picture is it?
-      word: DAUPHIN
+        There are 6 cookies. The dog eats 2!
+        How many cookies are left?
+        🍪🍪🍪🍪🍪🍪
+        🐶 😋 🍪🍪
+      choices: ["3", "4", "5"]
+      answers: ["4"]
+      hint: "Cover 2 cookies with your fingers and count the rest."
+
+    very_easy:
+      question: |
+        Join the dots from 1 to 7. What did you draw?
+      dots: [[52, 4], [80, 64], [98, 64], [82, 94], [18, 94], [2, 64], [52, 64]]
       choices:
-        - { text: Elephant, picture: "🐘", hide_text: true }
-        - { text: Banana, picture: "🍌", hide_text: true }
-        - { text: Dauphin, picture: "🐬", hide_text: true }
-      answers: ["Dauphin"]
+        - { text: House, picture: "🏠" }
+        - { text: Boat, picture: "⛵" }
+        - { text: Fish, picture: "🐟" }
+      answers: ["Boat"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…
 
     easy:
       question: |
@@ -554,18 +675,29 @@ days:
     category: chess
     title: Pins and skewers
 
-    very_easy:
-      topic: shapes
+    warm_up:
       question: |
-        Which one goes in the ❓ square?
-        🟥 🟥 🟥
-        🟦 🟦 🟦
-        🟩 🟩 ❓
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: 1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBN1 w - - 0 1
       choices:
-        - { text: Blue square, picture: "🟦", hide_text: true }
-        - { text: Green square, picture: "🟩", hide_text: true }
-        - { text: Green circle, picture: "🟢", hide_text: true }
-      answers: ["Green square"]
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+        - { text: King, picture: "img/pieces/wK.svg" }
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+      answers: ["Rook"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
+
+    very_easy:
+      question: |
+        A piece on the ⭐ square can move to all the coloured squares. Which piece is it?
+      mark: d4
+      squares: [a4, b4, c4, d1, d2, d3, d5, d6, d7, d8, e4, f4, g4, h4]
+      choices:
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+      answers: ["Rook"]
+      hint: "Rooks go straight, bishops go on the diagonals, knights jump in an L."
 
     easy:
       question: |
@@ -595,18 +727,20 @@ days:
     category: football
     title: Swiss football
 
-    very_easy:
-      topic: chess
+    warm_up:
       question: |
-        Look at the board! Some pieces are missing.
-        Which ones?
-      fen: rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w - - 0 1
-      choices:
-        - { text: Bishop, picture: "img/pieces/wB.svg" }
-        - { text: Queen, picture: "img/pieces/wQ.svg" }
-        - { text: Knight, picture: "img/pieces/wN.svg" }
-      answers: ["Queen"]
-      hint: Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king.
+        Which country has this flag?
+      image: img/flags/switzerland.svg
+      choices: [Canada, Switzerland, Norway]
+      answers: ["Switzerland"]
+
+    very_easy:
+      question: |
+        This player wears number 10 for Croatia.
+        Who is he?
+      image: img/shirts/modric.svg
+      choices: [Kane, Neymar, Modrić]
+      answers: ["Modrić"]
 
     easy:
       question: |
@@ -633,17 +767,26 @@ days:
     category: logic
     title: Grow, shrink, count
 
-    very_easy:
-      topic: reading
+    warm_up:
       question: |
-        Find the word TATA! Tap its letters.
-      wordsearch:
-        word: TATA
-        grid:
-          - L G T A
-          - T F R V
-          - A V Z U
-          - T A T A
+        What comes next?
+        🟡 🟡 🔺 🟡 🟡 🔺 🟡 ❓
+      choices:
+        - { text: Triangle, picture: "🔺", hide_text: true }
+        - { text: Yellow circle, picture: "🟡", hide_text: true }
+        - { text: Green circle, picture: "🟢", hide_text: true }
+      answers: ["Yellow circle"]
+
+    very_easy:
+      question: |
+        Which one is different?
+      choices:
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+        - { text: Blue square, picture: "🟦", hide_text: true }
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+      answers: ["Blue square"]
+      hint: "Look at the shape, not the colour."
 
     easy:
       question: |
@@ -671,13 +814,24 @@ days:
     category: math
     title: Find x
 
-    very_easy:
-      topic: football
+    warm_up:
       question: |
-        Which country has this flag?
-      image: img/flags/romania.svg
-      choices: [France, Spain, Romania]
-      answers: ["Romania"]
+        How many balloons altogether?
+        🎈🎈🎈🎈🎈 + 🎈🎈🎈🎈
+      choices: ["8", "9", "10"]
+      answers: ["9"]
+      hint: "Count them all with your finger: 1, 2, 3…"
+
+    very_easy:
+      question: |
+        Join the dots from 1 to 16. What did you draw?
+      dots: [[50, 30], [60, 16], [74, 10], [88, 16], [95, 30], [92, 46], [80, 62], [65, 78], [50, 94], [35, 78], [20, 62], [8, 46], [5, 30], [12, 16], [26, 10], [40, 16]]
+      choices:
+        - { text: Star, picture: "⭐" }
+        - { text: Boat, picture: "⛵" }
+        - { text: Heart, picture: "❤️" }
+      answers: ["Heart"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…
 
     easy:
       question: |
@@ -708,16 +862,29 @@ days:
     category: chess
     title: Pawn power
 
-    very_easy:
-      topic: math
+    warm_up:
       question: |
-        There are 6 cookies. The dog eats 2!
-        How many cookies are left?
-        🍪🍪🍪🍪🍪🍪
-        🐶 😋 🍪🍪
-      choices: ["3", "4", "5"]
-      answers: ["4"]
-      hint: "Cover 2 cookies with your fingers and count the rest."
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: rn1qk1nr/pppppppp/8/8/8/8/PPPPPPPP/RN1QK1NR w - - 0 1
+      choices:
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+      answers: ["Bishop"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
+
+    very_easy:
+      question: |
+        A piece on the ⭐ square can move to all the coloured squares. Which piece is it?
+      mark: d4
+      squares: [a1, a7, b2, b6, c3, c5, e3, e5, f2, f6, g1, g7, h8]
+      choices:
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+      answers: ["Bishop"]
+      hint: "Rooks go straight, bishops go on the diagonals, knights jump in an L."
 
     easy:
       question: |
@@ -747,16 +914,20 @@ days:
     category: football
     title: Legends
 
-    very_easy:
-      topic: reading
+    warm_up:
       question: |
-        Read the word. Which picture is it?
-      word: SPAIN
-      choices:
-        - { text: France, picture: "img/flags/france.svg", hide_text: true }
-        - { text: Switzerland, picture: "img/flags/switzerland.svg", hide_text: true }
-        - { text: Spain, picture: "img/flags/spain.svg", hide_text: true }
-      answers: ["Spain"]
+        Which country has this flag?
+      image: img/flags/greece.svg
+      choices: [Greece, Argentina, Norway]
+      answers: ["Greece"]
+
+    very_easy:
+      question: |
+        This player wears number 7 for Portugal.
+        Who is he?
+      image: img/shirts/ronaldo.svg
+      choices: [Mbappé, Cristiano Ronaldo, Kane]
+      answers: ["Cristiano Ronaldo"]
 
     easy:
       question: |
@@ -782,18 +953,26 @@ days:
     category: logic
     title: Inside and outside
 
-    very_easy:
-      topic: chess
+    warm_up:
       question: |
-        Look at the board! Some pieces are missing.
-        Which ones?
-      fen: 1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBN1 w - - 0 1
+        What comes next?
+        🔴 🟦 🔴 🟦 🔴 ❓
       choices:
-        - { text: Rook, picture: "img/pieces/wR.svg" }
-        - { text: King, picture: "img/pieces/wK.svg" }
-        - { text: Bishop, picture: "img/pieces/wB.svg" }
-      answers: ["Rook"]
-      hint: Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king.
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+        - { text: Red square, picture: "🟥", hide_text: true }
+        - { text: Blue square, picture: "🟦", hide_text: true }
+      answers: ["Blue square"]
+
+    very_easy:
+      question: |
+        Find the word TATA! Tap its letters.
+      wordsearch:
+        word: TATA
+        grid:
+          - L G T A
+          - T F R V
+          - A V Z U
+          - T A T A
 
     easy:
       question: |
@@ -821,14 +1000,24 @@ days:
     category: math
     title: Secret symbols
 
-    very_easy:
-      topic: football
+    warm_up:
       question: |
-        This player wears number 10 for France.
-        Who is he?
-      image: img/shirts/mbappe.svg
-      choices: [Lewandowski, Lamine Yamal, Mbappé]
-      answers: ["Mbappé"]
+        How many presents altogether?
+        🎁🎁🎁🎁 + 🎁🎁🎁
+      choices: ["6", "7", "8"]
+      answers: ["7"]
+      hint: "Count them all with your finger: 1, 2, 3…"
+
+    very_easy:
+      question: |
+        Join the dots from 1 to 15. What did you draw?
+      dots: [[50, 4], [68, 30], [58, 27], [78, 55], [64, 51], [90, 80], [58, 80], [58, 96], [42, 96], [42, 80], [10, 80], [36, 51], [22, 55], [42, 27], [32, 30]]
+      choices:
+        - { text: Christmas tree, picture: "🎄" }
+        - { text: Star, picture: "⭐" }
+        - { text: Heart, picture: "❤️" }
+      answers: ["Christmas tree"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…
 
     easy:
       question: |
@@ -865,16 +1054,28 @@ days:
     category: chess
     title: Mate in two
 
-    very_easy:
-      topic: shapes
+    warm_up:
       question: |
-        What comes next?
-        🔴 🟦 🔴 🟦 🔴 ❓
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w - - 0 1
       choices:
-        - { text: Blue circle, picture: "🔵", hide_text: true }
-        - { text: Red square, picture: "🟥", hide_text: true }
-        - { text: Blue square, picture: "🟦", hide_text: true }
-      answers: ["Blue square"]
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+        - { text: Pawn, picture: "img/pieces/wP.svg" }
+        - { text: King, picture: "img/pieces/wK.svg" }
+      answers: ["Pawn"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
+
+    very_easy:
+      question: |
+        At the start of a game, one kind of piece stands on the coloured squares. Which one?
+      squares: [d1, d8]
+      choices:
+        - { text: King, picture: "img/pieces/wK.svg" }
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+      answers: ["Queen"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
 
     easy:
       question: |
@@ -902,19 +1103,20 @@ days:
     category: football
     title: Big tournaments
 
-    very_easy:
-      topic: reading
+    warm_up:
       question: |
-        Find the word DANIEL! Tap its letters.
-      wordsearch:
-        word: DANIEL
-        grid:
-          - S V G Z C D
-          - G H V B G A
-          - T T E I P N
-          - L S V A F I
-          - O K H P A E
-          - L L V E K L
+        Which country has this flag?
+      image: img/flags/canada.svg
+      choices: [Switzerland, Brazil, Canada]
+      answers: ["Canada"]
+
+    very_easy:
+      question: |
+        This young player wears number 19 for Spain.
+        Who is he?
+      image: img/shirts/yamal.svg
+      choices: [Lamine Yamal, Messi, Haaland]
+      answers: ["Lamine Yamal"]
 
     easy:
       question: |
@@ -941,17 +1143,28 @@ days:
     category: logic
     title: On the move
 
-    very_easy:
-      topic: math
+    warm_up:
       question: |
-        Join the dots from 1 to 15. What did you draw?
-      dots: [[50, 4], [68, 30], [58, 27], [78, 55], [64, 51], [90, 80], [58, 80], [58, 96], [42, 96], [42, 80], [10, 80], [36, 51], [22, 55], [42, 27], [32, 30]]
+        What comes next?
+        🟥 🟧 🟨 🟩 🟦 ❓
       choices:
-        - { text: Star, picture: "⭐" }
-        - { text: Fish, picture: "🐟" }
-        - { text: Christmas tree, picture: "🎄" }
-      answers: ["Christmas tree"]
-      hint: Start at the red dot (number 1), then tap 2, 3, 4…
+        - { text: Purple, picture: "🟪", hide_text: true }
+        - { text: Red, picture: "🟥", hide_text: true }
+        - { text: Brown, picture: "🟫", hide_text: true }
+      answers: ["Purple"]
+
+    very_easy:
+      question: |
+        Find the word DANIEL! Tap its letters.
+      wordsearch:
+        word: DANIEL
+        grid:
+          - S V G Z C D
+          - G H V B G A
+          - T T E I P N
+          - L S V A F I
+          - O K H P A E
+          - L L V E K L
 
     easy:
       question: |
@@ -1143,37 +1356,69 @@ spare_days:
       answers: ["25"]
       hint: Try squaring the first number in each row ($4^2 = 16$).
 
-spare_very_easy:
+spare_little_ones:
 
   # Swap any of these into a day: copy it, paste it over that day's
-  # very_easy: block, and keep the indentation the same.
+  # warm_up: or very_easy: block, and keep the indentation the same.
 
   - very_easy:
-      topic: chess
       question: |
-        Look at the board! Some pieces are missing.
-        Which ones?
-      fen: rn1qk1nr/pppppppp/8/8/8/8/PPPPPPPP/RN1QK1NR w - - 0 1
+        A piece on the ⭐ square can move to all the coloured squares. Which piece is it?
+      mark: d4
+      squares: [a1, a4, a7, b2, b4, b6, c3, c4, c5, d1, d2, d3, d5, d6, d7, d8, e3, e4, e5, f2, f4, f6, g1, g4, g7, h4, h8]
       choices:
-        - { text: Bishop, picture: "img/pieces/wB.svg" }
-        - { text: Rook, picture: "img/pieces/wR.svg" }
         - { text: Queen, picture: "img/pieces/wQ.svg" }
-      answers: ["Bishop"]
+        - { text: King, picture: "img/pieces/wK.svg" }
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+      answers: ["Queen"]
+      hint: "Rooks go straight, bishops go on the diagonals, knights jump in an L."
 
   - very_easy:
-      topic: chess
       question: |
-        Look at the board! Some pieces are missing.
-        Which ones?
-      fen: rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w - - 0 1
+        A piece on the ⭐ square can move to all the coloured squares. Which piece is it?
+      mark: d4
+      squares: [c3, c4, c5, d3, d5, e3, e4, e5]
+      choices:
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+        - { text: King, picture: "img/pieces/wK.svg" }
+        - { text: Pawn, picture: "img/pieces/wP.svg" }
+      answers: ["King"]
+      hint: "Rooks go straight, bishops go on the diagonals, knights jump in an L."
+
+  - very_easy:
+      question: |
+        At the start of a game, one kind of piece stands on the coloured squares. Which one?
+      squares: [b1, g1, b8, g8]
       choices:
         - { text: Knight, picture: "img/pieces/wN.svg" }
-        - { text: Pawn, picture: "img/pieces/wP.svg" }
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
         - { text: King, picture: "img/pieces/wK.svg" }
-      answers: ["Pawn"]
+      answers: ["Knight"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
 
   - very_easy:
-      topic: football
+      question: |
+        At the start of a game, one kind of piece stands on the coloured squares. Which one?
+      squares: [a1, h1, a8, h8]
+      choices:
+        - { text: Pawn, picture: "img/pieces/wP.svg" }
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+      answers: ["Rook"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
+
+  - very_easy:
+      question: |
+        At the start of a game, one kind of piece stands on the coloured squares. Which one?
+      squares: [c1, f1, c8, f8]
+      choices:
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+      answers: ["Bishop"]
+      hint: "Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king."
+
+  - very_easy:
       question: |
         This player wears number 10 for Brazil.
         Who is he?
@@ -1182,25 +1427,6 @@ spare_very_easy:
       answers: ["Neymar"]
 
   - very_easy:
-      topic: football
-      question: |
-        This player wears number 9 for Norway.
-        Who is he?
-      image: img/shirts/haaland.svg
-      choices: [Lewandowski, Haaland, Neymar]
-      answers: ["Haaland"]
-
-  - very_easy:
-      topic: football
-      question: |
-        This young player wears number 19 for Spain.
-        Who is he?
-      image: img/shirts/yamal.svg
-      choices: [Lamine Yamal, Cristiano Ronaldo, Mbappé]
-      answers: ["Lamine Yamal"]
-
-  - very_easy:
-      topic: football
       question: |
         This player wears number 9 for Poland.
         Who is he?
@@ -1209,31 +1435,119 @@ spare_very_easy:
       answers: ["Lewandowski"]
 
   - very_easy:
-      topic: football
+      question: |
+        This player wears number 9 for England.
+        Who is he?
+      image: img/shirts/kane.svg
+      choices: [Kane, Modrić, Neymar]
+      answers: ["Kane"]
+
+  - warm_up:
+      question: |
+        Which country has this flag?
+      image: img/flags/norway.svg
+      choices: [Norway, Switzerland, Greece]
+      answers: ["Norway"]
+
+  - warm_up:
       question: |
         Which country has this flag?
       image: img/flags/argentina.svg
       choices: [Spain, Argentina, France]
       answers: ["Argentina"]
 
-  - very_easy:
-      topic: football
+  - warm_up:
       question: |
         Which country has this flag?
       image: img/flags/france.svg
-      choices: [Romania, Switzerland, France]
+      choices: [Romania, Italy, France]
       answers: ["France"]
 
-  - very_easy:
-      topic: football
+  - warm_up:
       question: |
         Which country has this flag?
       image: img/flags/spain.svg
       choices: [Spain, Germany, Argentina]
       answers: ["Spain"]
 
+  - warm_up:
+      question: |
+        Which country has this flag?
+      image: img/flags/germany.svg
+      choices: [Belgium, Germany, Spain]
+      answers: ["Germany"]
+
   - very_easy:
-      topic: reading
+      question: |
+        Read the word. Which flag is it?
+      word: SPAIN
+      choices:
+        - { text: France, picture: "img/flags/france.svg", hide_text: true }
+        - { text: Switzerland, picture: "img/flags/switzerland.svg", hide_text: true }
+        - { text: Spain, picture: "img/flags/spain.svg", hide_text: true }
+      answers: ["Spain"]
+
+  - very_easy:
+      question: |
+        Read the word. Which flag is it?
+      word: ARGENTINA
+      choices:
+        - { text: France, picture: "img/flags/france.svg", hide_text: true }
+        - { text: Argentina, picture: "img/flags/argentina.svg", hide_text: true }
+        - { text: Romania, picture: "img/flags/romania.svg", hide_text: true }
+      answers: ["Argentina"]
+
+  - very_easy:
+      question: |
+        Read the word. Which flag is it?
+      word: SWITZERLAND
+      choices:
+        - { text: Switzerland, picture: "img/flags/switzerland.svg", hide_text: true }
+        - { text: Germany, picture: "img/flags/germany.svg", hide_text: true }
+        - { text: Spain, picture: "img/flags/spain.svg", hide_text: true }
+      answers: ["Switzerland"]
+
+  - very_easy:
+      question: |
+        Read the word. Which flag is it?
+      word: ROMANIA
+      choices:
+        - { text: Argentina, picture: "img/flags/argentina.svg", hide_text: true }
+        - { text: Italy, picture: "img/flags/italy.svg", hide_text: true }
+        - { text: Romania, picture: "img/flags/romania.svg", hide_text: true }
+      answers: ["Romania"]
+
+  - very_easy:
+      question: |
+        Read the word. Which flag is it?
+      word: BRAZIL
+      choices:
+        - { text: Brazil, picture: "img/flags/brazil.svg", hide_text: true }
+        - { text: Canada, picture: "img/flags/canada.svg", hide_text: true }
+        - { text: Greece, picture: "img/flags/greece.svg", hide_text: true }
+      answers: ["Brazil"]
+
+  - very_easy:
+      question: |
+        Read the word. Which picture is it?
+      word: ELEPHANT
+      choices:
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Elephant, picture: "🐘", hide_text: true }
+        - { text: Dauphin, picture: "🐬", hide_text: true }
+      answers: ["Elephant"]
+
+  - very_easy:
+      question: |
+        Read the word. Which picture is it?
+      word: DAUPHIN
+      choices:
+        - { text: Elephant, picture: "🐘", hide_text: true }
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Dauphin, picture: "🐬", hide_text: true }
+      answers: ["Dauphin"]
+
+  - very_easy:
       question: |
         Read the word. Which picture is it?
       word: BANANA
@@ -1243,69 +1557,3 @@ spare_very_easy:
         - { text: Elephant, picture: "🐘", hide_text: true }
       answers: ["Banana"]
 
-  - very_easy:
-      topic: reading
-      question: |
-        Read the word. Which picture is it?
-      word: GERMANY
-      choices:
-        - { text: Romania, picture: "img/flags/romania.svg", hide_text: true }
-        - { text: Germany, picture: "img/flags/germany.svg", hide_text: true }
-        - { text: France, picture: "img/flags/france.svg", hide_text: true }
-      answers: ["Germany"]
-
-  - very_easy:
-      topic: reading
-      question: |
-        Read the word. Which picture is it?
-      word: FRANCE
-      choices:
-        - { text: France, picture: "img/flags/france.svg", hide_text: true }
-        - { text: Spain, picture: "img/flags/spain.svg", hide_text: true }
-        - { text: Germany, picture: "img/flags/germany.svg", hide_text: true }
-      answers: ["France"]
-
-  - very_easy:
-      topic: reading
-      question: |
-        Read the word. Which picture is it?
-      word: ROMANIA
-      choices:
-        - { text: Argentina, picture: "img/flags/argentina.svg", hide_text: true }
-        - { text: Switzerland, picture: "img/flags/switzerland.svg", hide_text: true }
-        - { text: Romania, picture: "img/flags/romania.svg", hide_text: true }
-      answers: ["Romania"]
-
-  - very_easy:
-      topic: reading
-      question: |
-        Read the word. Which picture is it?
-      word: SWITZERLAND
-      choices:
-        - { text: Switzerland, picture: "img/flags/switzerland.svg", hide_text: true }
-        - { text: Germany, picture: "img/flags/germany.svg", hide_text: true }
-        - { text: Spain, picture: "img/flags/spain.svg", hide_text: true }
-      answers: ["Switzerland"]
-
-  - very_easy:
-      topic: reading
-      question: |
-        Read the word. Which picture is it?
-      word: ARGENTINA
-      choices:
-        - { text: France, picture: "img/flags/france.svg", hide_text: true }
-        - { text: Argentina, picture: "img/flags/argentina.svg", hide_text: true }
-        - { text: Romania, picture: "img/flags/romania.svg", hide_text: true }
-      answers: ["Argentina"]
-
-  - very_easy:
-      topic: math
-      question: |
-        Join the dots from 1 to 11. What did you draw?
-      dots: [[50, 8], [90, 44], [80, 44], [80, 92], [58, 92], [58, 66], [42, 66], [42, 92], [20, 92], [20, 44], [10, 44]]
-      choices:
-        - { text: Christmas tree, picture: "🎄" }
-        - { text: House, picture: "🏠" }
-        - { text: Star, picture: "⭐" }
-      answers: ["House"]
-      hint: Start at the red dot (number 1), then tap 2, 3, 4…

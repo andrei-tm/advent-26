@@ -40,6 +40,35 @@ def sun(cx, cy, r, colour):
     return ''.join(rays) + f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{colour}"/>'
 
 
+def greece():
+    w, h = 270, 180
+    body = stripes(w, h, ['#0d5eaf', '#ffffff'] * 4 + ['#0d5eaf'], False)
+    body += '<rect width="100" height="100" fill="#0d5eaf"/>'
+    body += '<rect x="40" width="20" height="100" fill="#fff"/><rect y="40" width="100" height="20" fill="#fff"/>'
+    return flag_svg(w, h, body, 'Flag of Greece')
+
+
+def brazil():
+    body = ('<rect width="200" height="140" fill="#009c3b"/>'
+            '<polygon points="100,14 186,70 100,126 14,70" fill="#ffdf00"/>'
+            '<circle cx="100" cy="70" r="32" fill="#002776"/>'
+            '<path d="M69 62 Q100 54 131 76" fill="none" stroke="#fff" stroke-width="6"/>')
+    return flag_svg(200, 140, body, 'Flag of Brazil')
+
+
+# a simple maple leaf in a 100 x 100 box
+LEAF = [(50, 5), (57, 20), (66, 15), (63, 40), (78, 28), (81, 36), (93, 33), (88, 48), (95, 52),
+        (74, 68), (77, 76), (53, 73), (54, 95), (46, 95), (47, 73), (23, 76), (26, 68), (5, 52),
+        (12, 48), (7, 33), (19, 36), (22, 28), (37, 40), (34, 15), (43, 20)]
+
+
+def canada():
+    leaf = ' '.join(f'{60 + x * 0.6:.1f},{8 + y * 0.6:.1f}' for x, y in LEAF)
+    body = (stripes(240, 120, ['#d80621', '#ffffff', '#ffffff', '#d80621'], True)
+            + f'<polygon points="{leaf}" fill="#d80621"/>')
+    return flag_svg(240, 120, body, 'Flag of Canada')
+
+
 FLAGS = {
     'france':      lambda: flag_svg(180, 120, stripes(180, 120, ['#0055a4', '#ffffff', '#ef4135'], True), 'Flag of France'),
     'romania':     lambda: flag_svg(180, 120, stripes(180, 120, ['#002b7f', '#fcd116', '#ce1126'], True), 'Flag of Romania'),
@@ -48,6 +77,14 @@ FLAGS = {
     'spain':       lambda: flag_svg(180, 120, '<rect width="180" height="120" fill="#c60b1e"/><rect y="30" width="180" height="60" fill="#ffc400"/>', 'Flag of Spain'),
     'argentina':   lambda: flag_svg(180, 120, stripes(180, 120, ['#74acdf', '#ffffff', '#74acdf'], False) + sun(90, 60, 9, '#f6b40e'), 'Flag of Argentina'),
     # Switzerland's flag is square
+    'italy':       lambda: flag_svg(180, 120, stripes(180, 120, ['#009246', '#ffffff', '#ce2b37'], True), 'Flag of Italy'),
+    # Norway: red with a blue cross edged in white
+    'norway':      lambda: flag_svg(176, 128, '<rect width="176" height="128" fill="#ba0c2f"/>'
+                                              '<rect x="48" width="32" height="128" fill="#fff"/><rect y="48" width="176" height="32" fill="#fff"/>'
+                                              '<rect x="56" width="16" height="128" fill="#00205b"/><rect y="56" width="176" height="16" fill="#00205b"/>', 'Flag of Norway'),
+    'greece':      greece,
+    'brazil':      brazil,
+    'canada':      canada,
     'switzerland': lambda: flag_svg(120, 120, '<rect width="120" height="120" fill="#da291c"/>'
                                               '<rect x="48.75" y="22.5" width="22.5" height="75" fill="#fff"/>'
                                               '<rect x="22.5" y="48.75" width="75" height="22.5" fill="#fff"/>', 'Flag of Switzerland'),
@@ -60,8 +97,13 @@ SHIRT = ('M62 22 L86 14 Q100 26 114 14 L138 22 L186 52 L168 88 L148 77 L148 188 
          'L52 188 L52 77 L32 88 L14 52 Z')
 
 
-def shirt_svg(number, colour, number_colour, stripes_colour=None, label='Football shirt'):
+def shirt_svg(number, colour, number_colour, stripes_colour=None, label='Football shirt', checks=None):
     fill = f'<path d="{SHIRT}" fill="{colour}"/>'
+    if checks:  # red and white squares, like Croatia's shirt
+        sq = ''.join(f'<rect x="{x}" y="{y}" width="20" height="20" fill="{checks}"/>'
+                     for x in range(0, 200, 20) for y in range(0, 200, 20) if (x + y) // 20 % 2 == 0)
+        fill += f'<clipPath id="k"><path d="{SHIRT}"/></clipPath><g clip-path="url(#k)">{sq}</g>'
+        fill += '<rect x="56" y="86" width="88" height="74" rx="10" fill="#fff" stroke="#1d2433" stroke-width="2"/>'
     if stripes_colour:  # vertical stripes, like Argentina's shirt
         bars = ''.join(f'<rect x="{x}" y="0" width="16" height="200" fill="{stripes_colour}"/>' for x in range(8, 200, 32))
         fill += f'<clipPath id="s"><path d="{SHIRT}"/></clipPath><g clip-path="url(#s)">{bars}</g>'
@@ -72,7 +114,7 @@ def shirt_svg(number, colour, number_colour, stripes_colour=None, label='Footbal
             f'font-size="76" fill="{number_colour}" stroke="#1d2433" stroke-width="2" paint-order="stroke">{number}</text></svg>\n')
 
 
-# player: (number, shirt colour, number colour, stripe colour or None)
+# player: (number, shirt colour, number colour, stripe colour or None[, check colour])
 SHIRTS = {
     'messi':       ('10', '#ffffff', '#1d2433', '#75aadb'),   # Argentina
     'ronaldo':     ('7',  '#c8102e', '#f1c400', None),        # Portugal
@@ -81,6 +123,8 @@ SHIRTS = {
     'haaland':     ('9',  '#ba0c2f', '#ffffff', None),        # Norway
     'yamal':       ('19', '#c60b1e', '#ffc400', None),        # Spain
     'lewandowski': ('9',  '#ffffff', '#dc143c', None),        # Poland
+    'modric':      ('10', '#ffffff', '#17408b', None, '#e30613'),  # Croatia
+    'kane':        ('9',  '#ffffff', '#1d2a5c', None),        # England
 }
 
 
@@ -90,9 +134,10 @@ def main():
     for name, make in FLAGS.items():
         with open(os.path.join(ROOT, 'flags', name + '.svg'), 'w') as f:
             f.write(make())
-    for name, (num, colour, num_colour, stripe) in SHIRTS.items():
+    for name, (num, colour, num_colour, stripe, *checks) in SHIRTS.items():
         with open(os.path.join(ROOT, 'shirts', name + '.svg'), 'w') as f:
-            f.write(shirt_svg(num, colour, num_colour, stripe, f'A football shirt with number {num}'))
+            f.write(shirt_svg(num, colour, num_colour, stripe, f'A football shirt with number {num}',
+                              checks[0] if checks else None))
     print(f'Drew {len(FLAGS)} flags and {len(SHIRTS)} shirts.')
 
 

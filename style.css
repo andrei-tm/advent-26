@@ -347,8 +347,20 @@ a.door:focus-visible { border-color: var(--gold); }
 
 /* ---------- the "very easy" level ---------- */
 
+.level--warm_up   { --level: #2fb3a0; }
 .level--very_easy { --level: #3d9be0; }
+.level--warm_up .question,
 .level--very_easy .question { font-size: 1.45rem; line-height: 1.6; }
+
+/* coloured squares on a chess board (squares: and mark:) */
+.board .sq-lit { box-shadow: inset 0 0 0 100px rgba(47, 179, 160, .75); }
+.board .sq-mark { position: relative; box-shadow: inset 0 0 0 100px rgba(231, 184, 74, .9); }
+.board .sq-mark::after {
+  content: '★';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
 
 .level-name { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .level-topic {
@@ -364,7 +376,7 @@ a.door:focus-visible { border-color: var(--gold); }
 /* picture buttons */
 .choices {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
   gap: 10px;
   margin-top: 14px;
 }

@@ -1,7 +1,7 @@
 # Advent Puzzles 2026
 
 A 24-door advent calendar of puzzles (maths, chess, football, logic, taking
-turns), each in four levels from "very easy" to "hard", served by
+turns), each in five levels from "warm-up" to "hard", served by
 GitHub Pages at **https://andrei-tm.github.io/advent-26/**.
 
 Plain HTML, CSS and JavaScript. Nothing to build or install.
@@ -38,13 +38,14 @@ format, and days 1–3 are worked examples. In short:
 Answers ignore capital letters and extra spaces. List every spelling you want
 to accept.
 
-### The very easy level
+### Warm-up and very easy
 
-Each day also has a `very_easy:` puzzle for the youngest players. No typing:
-they tap big picture buttons (`choices:`), tap the letters of a word in a grid
-(`wordsearch:`), or join the dots (`dots:`). The top of `questions.yaml`
-shows how each one works, and `topic:` puts a little label on the card
-(reading, shapes, maths, chess or football).
+Each day also has a `warm_up:` and a `very_easy:` puzzle for the youngest
+players, on the same theme as the rest of the day. No typing: they tap big
+picture buttons (`choices:`), tap the letters of a word in a grid
+(`wordsearch:`), join the dots (`dots:`), or look at coloured squares on a
+chess board (`squares:` and `mark:`). The top of `questions.yaml` shows how
+each one works.
 
 Spare puzzles, ready to swap in, are at the bottom of `questions.yaml`.
 
