@@ -207,32 +207,32 @@ C, S, T = 'circle', 'square', 'triangle'
 
 
 def puzzles():
-    # ---- Day 12
+    # ---- Day 8
     shapes = [C, S, T]; cols = ['red', 'blue', 'green']
     g = [cell(shapes[r], cols[k]) for r in range(3) for k in range(3)]
-    build('day12-easy', g, [cell(T, 'red'), cell(C, 'green'), cell(T, 'blue'), cell(S, 'green'), cell(T, 'green', 'outline')], 3)
+    build('day8-easy', g, [cell(T, 'red'), cell(C, 'green'), cell(T, 'blue'), cell(S, 'green'), cell(T, 'green', 'outline')], 3)
 
     sh = [[C, S, T], [S, T, C], [T, C, S]]
     co = [['red', 'green', 'blue'], ['blue', 'red', 'green'], ['green', 'blue', 'red']]
     g = [cell(sh[r][k], co[r][k]) for r in range(3) for k in range(3)]
-    build('day12-medium', g, [cell(C, 'red'), cell(S, 'blue'), cell(S, 'green'), cell(T, 'red'), cell(S, 'red', 'outline')], 1)
+    build('day8-medium', g, [cell(C, 'red'), cell(S, 'blue'), cell(S, 'green'), cell(T, 'red'), cell(S, 'red', 'outline')], 1)
 
     rs = ['star', 'circle', 'diamond']; cs = ['purple', 'orange', 'blue']
     g = [cell(rs[r], cs[k], count=r + k + 1) for r in range(3) for k in range(3)]
-    build('day12-hard', g, [cell('diamond', 'blue', count=4), cell('diamond', 'orange', count=5), cell('circle', 'blue', count=5),
+    build('day8-hard', g, [cell('diamond', 'blue', count=4), cell('diamond', 'orange', count=5), cell('circle', 'blue', count=5),
                             cell('diamond', 'blue', count=6), cell('star', 'blue', count=5)], 4)
 
-    # ---- Day 14
+    # ---- Day 12
     rowcol = ['red', 'blue', 'green']
     g = [cell('arrow', rowcol[r], rot=90 * (r + k)) for r in range(3) for k in range(3)]  # last: rot 360 = up
     g[8]['rot'] = 0
-    build('day14-easy', g, [cell('arrow', 'green', rot=90), cell('arrow', 'green', rot=180), cell('arrow', 'green', rot=270),
+    build('day12-easy', g, [cell('arrow', 'green', rot=90), cell('arrow', 'green', rot=180), cell('arrow', 'green', rot=270),
                             cell('arrow', 'red', rot=0), cell('arrow', 'blue', rot=0)], 2)
 
     rs = [S, C, 'star']; sizes = [0.5, 0.75, 1.0]
     fills = [['solid', 'striped', 'outline'], ['striped', 'outline', 'solid'], ['outline', 'solid', 'striped']]
     g = [cell(rs[r], 'purple', fills[r][k], size=sizes[k]) for r in range(3) for k in range(3)]
-    build('day14-medium', g, [cell('star', 'purple', 'solid'), cell('star', 'purple', 'outline'), cell('star', 'purple', 'striped', size=0.5),
+    build('day12-medium', g, [cell('star', 'purple', 'solid'), cell('star', 'purple', 'outline'), cell('star', 'purple', 'striped', size=0.5),
                               cell(C, 'purple', 'striped'), cell('star', 'purple', 'striped', size=0.75)], 5)
 
     rows = [[{'TL'}, {'TR', 'BL'}], [{'TL', 'BR'}, {'TL', 'TR'}], [{'TR', 'BL', 'BR'}, {'BL', 'TL'}]]
@@ -241,7 +241,7 @@ def puzzles():
         for d in (a, b, a ^ b):
             g.append(dict(shape='xor', dots=sorted(d)))
     x = lambda *d: dict(shape='xor', dots=sorted(d))
-    build('day14-hard', g, [x('TL', 'TR', 'BL', 'BR'), x('BL'), x('TR', 'BR'), x('TL', 'TR', 'BL'), x('TL', 'BL', 'BR')], 0)
+    build('day12-hard', g, [x('TL', 'TR', 'BL', 'BR'), x('BL'), x('TR', 'BR'), x('TL', 'TR', 'BL'), x('TL', 'BL', 'BR')], 0)
 
     # ---- Day 16
     rs = [S, C, T]; rc = ['red', 'blue', 'yellow']; sizes = [1.0, 0.72, 0.45]
@@ -265,40 +265,40 @@ def puzzles():
     g = [cell(sh[r][k], co[r][k], count=ct[r][k]) for r in range(3) for k in range(3)]
     build('day16-hard', g, [cell(S, 'red', count=2), cell(S, 'green'), cell(C, 'red'), cell(S, 'red', count=3), cell(S, 'blue')], 1)
 
-    # ---- Day 18
+    # ---- Day 20
     co = [['red', 'blue', 'green'], ['blue', 'green', 'red'], ['green', 'red', 'blue']]
     g = [cell('star', co[r][k]) for r in range(3) for k in range(3)]
-    build('day18-easy', g, [cell('star', 'red'), cell('star', 'green'), cell('star', 'yellow'), cell(C, 'blue'), cell('star', 'blue', 'outline')], 3)
+    build('day20-easy', g, [cell('star', 'red'), cell('star', 'green'), cell('star', 'yellow'), cell(C, 'blue'), cell('star', 'blue', 'outline')], 3)
 
     outer = ['circle', 'square', 'diamond']; inner = ['star', 'triangle', 'circle']
     io = lambda o, i: dict(shape='inout', outer=o, inner=i, color='red')
     g = [io(outer[r], inner[k]) for r in range(3) for k in range(3)]
-    build('day18-medium', g, [io('diamond', 'star'), io('square', 'circle'), io('circle', 'diamond'), io('diamond', 'triangle'),
+    build('day20-medium', g, [io('diamond', 'star'), io('square', 'circle'), io('circle', 'diamond'), io('diamond', 'triangle'),
                               dict(shape='inout', outer='diamond', inner='circle', color='blue')], 0)
 
     rows = [('triangle', 'green', 1, 2), ('star', 'purple', 2, 2), ('hexagon', 'orange', 2, 3)]
     g = []
     for s, c, a, b in rows:
         g += [cell(s, c, count=a), cell(s, c, count=b), cell(s, c, count=a + b)]
-    build('day18-hard', g, [cell('hexagon', 'orange', count=4), cell('hexagon', 'orange', count=6), cell('star', 'orange', count=5),
+    build('day20-hard', g, [cell('hexagon', 'orange', count=4), cell('hexagon', 'orange', count=6), cell('star', 'orange', count=5),
                             cell('hexagon', 'purple', count=5), cell('hexagon', 'orange', 'outline', count=5)], 2)
 
-    # ---- Day 20
+    # ---- Day 24
     order = ['TL', 'TR', 'BR', 'BL']
     q = lambda name, color='blue': dict(shape='quad', q=name, color=color)
     g = [q(order[i % 4]) for i in range(9)]
-    build('day20-easy', g, [q('TR'), q('BR'), q('BL'), q('TL', 'red'), q('BR', 'red')], 0)
+    build('day24-easy', g, [q('TR'), q('BR'), q('BL'), q('TL', 'red'), q('BR', 'red')], 0)
 
     mix = [('red', 'yellow', 'orange', C), ('blue', 'yellow', 'green', S), ('red', 'blue', 'purple', T)]
     g = []
     for a, b, m, s in mix:
         g += [cell(s, a), cell(s, b), cell(s, m)]
-    build('day20-medium', g, [cell(T, 'green'), cell(T, 'orange'), cell(C, 'purple'), cell(T, 'red'), cell(T, 'blue')], 4)
+    build('day24-medium', g, [cell(T, 'green'), cell(T, 'orange'), cell(C, 'purple'), cell(T, 'red'), cell(T, 'blue')], 4)
 
     # red dot walks 1 step clockwise around the edge each square; blue walks 1 step anticlockwise
     mini = lambda r, b: dict(shape='mini', red=r % 8, blue=b % 8)
     g = [mini(k, 5 - k) for k in range(9)]
-    build('day20-hard', g, [mini(0, 6), mini(1, 5), mini(0, 1), mini(5, 0), mini(7, 5)], 3)
+    build('day24-hard', g, [mini(0, 6), mini(1, 5), mini(0, 1), mini(5, 0), mini(7, 5)], 3)
 
 
 if __name__ == '__main__':

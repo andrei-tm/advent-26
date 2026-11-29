@@ -17,7 +17,10 @@
 // Settings
 // ---------------------------------------------------------------------
 
-const LEVELS = ['easy', 'medium', 'hard'];
+// The levels, in the order they appear on a day's page.
+// very_easy is for the youngest players (picture answers, no typing).
+const LEVELS = ['very_easy', 'easy', 'medium', 'hard'];
+const LEVEL_NAMES = { very_easy: 'Very easy', easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 
 // How each category looks. Add a line here to invent a new category.
 const CATEGORIES = {
@@ -25,6 +28,14 @@ const CATEGORIES = {
   logic:    { label: 'Logic',    icon: '🧩' },
   chess:    { label: 'Chess',    icon: '♞' },
   football: { label: 'Football', icon: '⚽' },
+};
+
+// Extra topics a single level can show with "topic:" (used by very_easy,
+// whose theme doesn't have to match the rest of the day).
+const TOPICS = {
+  ...CATEGORIES,
+  reading: { label: 'Reading', icon: '📖' },
+  shapes:  { label: 'Shapes & colours', icon: '🔷' },
 };
 
 // The order the doors appear on the calendar (mixed up, like a real one).
@@ -280,7 +291,7 @@ function renderDay(data, day) {
   header.dataset.category = entry.category;
   header.append(el('p', 'day-badge', `${cat.icon} ${cat.label}`));
   header.append(el('h1', 'day-title', `Day ${day}${entry.title ? ': ' + entry.title : ''}`));
-  header.append(el('p', 'day-intro', 'Pick a level, or try all three!'));
+  header.append(el('p', 'day-intro', 'Pick a level, or try them all!'));
   app.append(header);
 
   // One card per level
@@ -301,20 +312,30 @@ function allSolved(data, day) {
   return LEVELS.filter((l) => entry[l]).every((l) => isSolved(data.year, day, l));
 }
 
-// Build the card for one level (easy, medium or hard) of a day.
+// Build the card for one level (very_easy, easy, medium or hard) of a day.
 function renderLevel(data, day, level, q) {
   const card = el('section', `level level--${level}`);
-  if (isSolved(data.year, day, level)) card.classList.add('level--solved');
+  const alreadySolved = isSolved(data.year, day, level);
+  if (alreadySolved) card.classList.add('level--solved');
 
   const title = el('h2', 'level-title');
-  title.append(el('span', 'level-name', level[0].toUpperCase() + level.slice(1)));
+  const name = el('span', 'level-name', LEVEL_NAMES[level] || level);
+  const topic = q.topic && (TOPICS[q.topic] || { label: q.topic, icon: '🎁' });
+  if (topic) name.append(el('span', 'level-topic', `${topic.icon} ${topic.label}`));
+  title.append(name);
   title.append(el('span', 'level-tick', '✓ Solved'));
   card.append(title);
 
   // Spot mistakes in questions.yaml and explain them on the page.
   const problems = [];
   if (!q.question) problems.push('it has no "question:"');
-  if (!Array.isArray(q.answers) || q.answers.length === 0) problems.push('it has no "answers:" list');
+  if (!q.wordsearch && (!Array.isArray(q.answers) || q.answers.length === 0)) {
+    problems.push('it has no "answers:" list');
+  }
+  if (q.choices && Array.isArray(q.answers) &&
+      !q.choices.some((c) => isCorrect(choiceText(c), q.answers))) {
+    problems.push('none of its "choices:" is in its "answers:" list');
+  }
   if (problems.length) {
     card.append(el('p', 'yaml-problem',
       `Day ${day} ${level} needs fixing in questions.yaml: ${problems.join(' and ')}.`));
@@ -326,8 +347,15 @@ function renderLevel(data, day, level, q) {
   card.append(question);
   renderMath(question);
 
-  // Optional chess board
-  if (q.fen) card.append(renderBoard(String(q.fen).trim()));
+  // Optional big word to read (for reading puzzles)
+  if (q.word && !q.wordsearch) {
+    const box = el('div', 'read-word');
+    box.append(el('p', 'wordsearch-word', String(q.word)));
+    card.append(box);
+  }
+
+  // Optional chess board. The little ones don't need "White to move".
+  if (q.fen) card.append(renderBoard(String(q.fen).trim(), level !== 'very_easy'));
 
   // Optional picture
   if (q.image) {
@@ -338,48 +366,49 @@ function renderLevel(data, day, level, q) {
     card.append(img);
   }
 
-  // Answer box
-  const form = el('form', 'answer-form');
-  const inputId = `answer-${day}-${level}`;
-  const label = el('label', 'visually-hidden', 'Your answer');
-  label.htmlFor = inputId;
-  const input = el('input', 'answer-input');
-  input.id = inputId;
-  input.type = 'text';
-  input.autocomplete = 'off';
-  input.autocapitalize = 'off';
-  input.spellcheck = false;
-  input.placeholder = 'Your answer';
-  const button = el('button', 'button', 'Check');
-  button.type = 'submit';
-  form.append(label, input, button);
-  card.append(form);
-
   const feedback = el('p', 'feedback');
   feedback.setAttribute('aria-live', 'polite');
-  card.append(feedback);
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault(); // stop the page from reloading
-    if (input.value.trim() === '') {
-      input.focus();
-      return;
+  // Call these when the player gets it right or wrong.
+  function win() {
+    markSolved(data.year, day, level);
+    card.classList.add('level--solved');
+    feedback.textContent = level === 'very_easy' ? 'Yes! Well done! 🎉⭐' : 'Correct! Well done! 🎉';
+    feedback.className = 'feedback feedback--right';
+    document.querySelector('.day-cheer').hidden = !allSolved(data, day);
+  }
+  function lose() {
+    feedback.textContent = 'Not quite. Have another go!';
+    feedback.className = 'feedback feedback--wrong';
+    // Restart the little shake animation
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+
+  // How the player answers: find a word, tap a picture, or type.
+  if (q.wordsearch) {
+    card.append(renderWordsearch(q.wordsearch, alreadySolved, win, lose));
+  } else {
+    let choices = null;
+    if (q.choices) choices = renderChoices(q.choices, q.answers, win, lose);
+
+    if (q.dots) {
+      // Join the dots first; the picture buttons appear when the drawing is done.
+      if (choices && !alreadySolved) choices.hidden = true;
+      card.append(renderDots(q.dots, q.close !== false, alreadySolved, () => {
+        if (choices) {
+          choices.hidden = false;
+          choices.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }));
     }
-    if (isCorrect(input.value, q.answers)) {
-      markSolved(data.year, day, level);
-      card.classList.add('level--solved');
-      feedback.textContent = 'Correct! Well done! 🎉';
-      feedback.className = 'feedback feedback--right';
-      document.querySelector('.day-cheer').hidden = !allSolved(data, day);
-    } else {
-      feedback.textContent = 'Not quite. Have another go!';
-      feedback.className = 'feedback feedback--wrong';
-      // Restart the little shake animation
-      card.classList.remove('shake');
-      void card.offsetWidth;
-      card.classList.add('shake');
-    }
-  });
+
+    if (choices) card.append(choices);
+    else card.append(renderAnswerForm(day, level, q.answers, win, lose));
+  }
+
+  card.append(feedback);
 
   // Optional hint, hidden until the player asks for it
   if (q.hint) {
@@ -394,6 +423,245 @@ function renderLevel(data, day, level, q) {
   return card;
 }
 
+// The usual "type your answer" box.
+function renderAnswerForm(day, level, answers, win, lose) {
+  const form = el('form', 'answer-form');
+  const inputId = `answer-${day}-${level}`;
+  const label = el('label', 'visually-hidden', 'Your answer');
+  label.htmlFor = inputId;
+  const input = el('input', 'answer-input');
+  input.id = inputId;
+  input.type = 'text';
+  input.autocomplete = 'off';
+  input.autocapitalize = 'off';
+  input.spellcheck = false;
+  input.placeholder = 'Your answer';
+  const button = el('button', 'button', 'Check');
+  button.type = 'submit';
+  form.append(label, input, button);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault(); // stop the page from reloading
+    if (input.value.trim() === '') {
+      input.focus();
+      return;
+    }
+    if (isCorrect(input.value, answers)) win(); else lose();
+  });
+  return form;
+}
+
+// ---------------------------------------------------------------------
+// Picture buttons ("choices:")
+// ---------------------------------------------------------------------
+// A choice is either plain text ("Messi") or a little map:
+//   { text: Elephant, picture: "🐘", hide_text: true }
+// picture can be an emoji or a file such as img/flags/spain.svg.
+// hide_text: true shows only the picture (for reading puzzles, where
+// showing the word would give the answer away).
+
+function choiceText(choice) {
+  return typeof choice === 'object' && choice !== null ? String(choice.text) : String(choice);
+}
+
+function renderChoices(choices, answers, win, lose) {
+  const box = el('div', 'choices');
+  for (const choice of choices) {
+    const text = choiceText(choice);
+    const picture = typeof choice === 'object' && choice !== null ? choice.picture : null;
+    const hideText = typeof choice === 'object' && choice !== null && choice.hide_text;
+
+    const button = el('button', 'choice');
+    button.type = 'button';
+    button.setAttribute('aria-label', text);
+    if (picture) {
+      if (/\.(svg|png|jpe?g|gif|webp)$/i.test(String(picture))) {
+        const img = el('img', 'choice-image');
+        img.src = picture;
+        img.alt = '';
+        button.append(img);
+      } else {
+        button.append(el('span', 'choice-emoji', String(picture)));
+      }
+    }
+    if (!hideText || !picture) button.append(el('span', 'choice-text', text));
+
+    button.addEventListener('click', () => {
+      if (isCorrect(text, answers)) {
+        box.querySelectorAll('.choice').forEach((b) => { b.disabled = true; });
+        button.classList.add('choice--right');
+        win();
+      } else {
+        button.classList.add('choice--wrong');
+        button.disabled = true;
+        lose();
+      }
+    });
+    box.append(button);
+  }
+  return box;
+}
+
+// ---------------------------------------------------------------------
+// Word search ("wordsearch:")
+// ---------------------------------------------------------------------
+// wordsearch: { word: MAMA, grid: [MAMA, TRIE, ...] }
+// The word must appear exactly once, left-to-right in a row or
+// top-to-bottom in a column. The player taps its letters.
+
+function findWord(grid, word) {
+  const found = [];
+  const rows = grid.length;
+  const cols = grid[0].length;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      for (const [dr, dc] of [[0, 1], [1, 0]]) {
+        const cells = [];
+        for (let i = 0; i < word.length; i++) {
+          const rr = r + dr * i;
+          const cc = c + dc * i;
+          if (rr >= rows || cc >= cols || grid[rr][cc] !== word[i]) break;
+          cells.push(`${rr},${cc}`);
+        }
+        if (cells.length === word.length) found.push(cells);
+      }
+    }
+  }
+  return found;
+}
+
+function renderWordsearch(ws, alreadySolved, win, lose) {
+  const wrap = el('div', 'wordsearch');
+  const word = String(ws.word || '').toUpperCase().replace(/\s+/g, '');
+  const grid = (ws.grid || []).map((row) => String(row).toUpperCase().replace(/\s+/g, ''));
+  const matches = grid.length ? findWord(grid, word) : [];
+  if (matches.length !== 1) {
+    wrap.append(el('p', 'yaml-problem',
+      `This word search needs fixing: "${word}" appears ${matches.length} times (it must appear exactly once, across or down).`));
+    return wrap;
+  }
+  const answer = new Set(matches[0]);
+
+  wrap.append(el('p', 'wordsearch-word', word));
+
+  const table = el('div', 'wordsearch-grid');
+  table.style.gridTemplateColumns = `repeat(${grid[0].length}, 1fr)`;
+  const picked = new Set();
+  let done = alreadySolved;
+
+  grid.forEach((row, r) => {
+    [...row].forEach((letter, c) => {
+      const id = `${r},${c}`;
+      const cell = el('button', 'ws-cell', letter);
+      cell.type = 'button';
+      if (done && answer.has(id)) cell.classList.add('ws-cell--found');
+      cell.addEventListener('click', () => {
+        if (done) return;
+        if (picked.has(id)) {
+          picked.delete(id);
+          cell.classList.remove('ws-cell--picked');
+          return;
+        }
+        picked.add(id);
+        cell.classList.add('ws-cell--picked');
+        if (picked.size < word.length) return;
+
+        if ([...picked].every((p) => answer.has(p))) {
+          done = true;
+          table.querySelectorAll('.ws-cell--picked').forEach((b) => b.classList.add('ws-cell--found'));
+          win();
+        } else {
+          lose();
+          setTimeout(() => {
+            picked.clear();
+            table.querySelectorAll('.ws-cell--picked').forEach((b) => b.classList.remove('ws-cell--picked'));
+          }, 700);
+        }
+      });
+      table.append(cell);
+    });
+  });
+  wrap.append(table);
+  return wrap;
+}
+
+// ---------------------------------------------------------------------
+// Join the dots ("dots:")
+// ---------------------------------------------------------------------
+// dots: a list of [x, y] points, each from 0 to 100, in order 1, 2, 3, …
+// close: false stops the last dot joining back to dot 1.
+// Tap the dots in order; when the picture is finished, onDone() runs.
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function svgEl(tag, attrs) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+function renderDots(points, close, alreadySolved, onDone) {
+  const wrap = el('div', 'dots-wrap');
+  const pts = points.map(([x, y]) => [Number(x), Number(y)]);
+  const svg = svgEl('svg', { viewBox: '-6 -6 112 112', class: 'dots', role: 'img',
+    'aria-label': `Join the dots from 1 to ${pts.length}` });
+  const shape = svgEl('polygon', { class: 'dots-shape', points: '' });
+  const line = svgEl('polyline', { class: 'dots-line', points: '' });
+  svg.append(shape, line);
+
+  let next = 0; // index of the dot to tap next
+  const dotNodes = [];
+
+  function drawTo(n) {
+    const drawn = pts.slice(0, n);
+    line.setAttribute('points', drawn.map((p) => p.join(',')).join(' '));
+    dotNodes.forEach((d, i) => {
+      d.classList.toggle('dot--done', i < n);
+      d.classList.toggle('dot--next', i === n);
+    });
+  }
+
+  function finish() {
+    const all = close ? [...pts, pts[0]] : pts;
+    line.setAttribute('points', all.map((p) => p.join(',')).join(' '));
+    if (close) shape.setAttribute('points', pts.map((p) => p.join(',')).join(' '));
+    dotNodes.forEach((d) => { d.classList.add('dot--done'); d.classList.remove('dot--next'); });
+    wrap.classList.add('dots-wrap--done');
+    onDone();
+  }
+
+  pts.forEach(([x, y], i) => {
+    const g = svgEl('g', { class: 'dot' });
+    g.append(svgEl('circle', { cx: x, cy: y, r: 6, class: 'dot-hit' })); // big, invisible tap area
+    g.append(svgEl('circle', { cx: x, cy: y, r: 1.8, class: 'dot-point' }));
+    // Put the number on the outside of the picture, away from the middle.
+    const dx = x - 50;
+    const dy = y - 50;
+    const len = Math.hypot(dx, dy) || 1;
+    const label = svgEl('text', { x: x + (dx / len) * 5, y: y + (dy / len) * 5 + 1.6, class: 'dot-label' });
+    label.textContent = i + 1;
+    g.append(label);
+    g.addEventListener('click', () => {
+      if (i !== next) {
+        if (i > next) {
+          g.classList.remove('dot--oops');
+          void g.getBBox();
+          g.classList.add('dot--oops');
+        }
+        return;
+      }
+      next++;
+      if (next === pts.length) finish(); else drawTo(next);
+    });
+    dotNodes.push(g);
+    svg.append(g);
+  });
+
+  wrap.append(svg);
+  if (alreadySolved) finish(); else drawTo(0);
+  return wrap;
+}
+
 // ---------------------------------------------------------------------
 // Chess boards
 // ---------------------------------------------------------------------
@@ -401,7 +669,7 @@ function renderLevel(data, day, level, q) {
 // Every board on the page, so we can resize them when the window changes.
 const boards = [];
 
-function renderBoard(fen) {
+function renderBoard(fen, showTurn = true) {
   const wrap = el('div', 'board-wrap');
 
   if (!window.Chess || !window.Chessboard) {
@@ -421,7 +689,7 @@ function renderBoard(fen) {
 
   const boardDiv = el('div', 'board');
   wrap.append(boardDiv);
-  wrap.append(el('p', 'to-move', whiteToMove ? '⚪ White to move' : '⚫ Black to move'));
+  if (showTurn) wrap.append(el('p', 'to-move', whiteToMove ? '⚪ White to move' : '⚫ Black to move'));
 
   // chessboard.js needs the element to be on the page before drawing,
   // so we draw it right after this function returns.

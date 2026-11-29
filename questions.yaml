@@ -5,7 +5,9 @@
 #  HOW TO ADD A DAY
 #  ----------------
 #  Copy one of the days below, change the "day:" number (1 to 24),
-#  and edit the questions. Each day has three levels: easy, medium, hard.
+#  and edit the questions. Each day has four levels:
+#  very_easy (for the youngest), easy, medium and hard.
+#  The days take turns: maths, chess, football, logic, maths, chess, …
 #
 #  Each level can have:
 #    question:  the text shown to the player (required)
@@ -16,6 +18,33 @@
 #    hint:      a clue the player can choose to reveal (optional)
 #    fen:       a chess position to draw as a board (optional)
 #    image:     a picture from the img/ folder, e.g. img/pitch.svg (optional)
+#
+#  EXTRAS FOR THE VERY EASY LEVEL (they work on any level)
+#  -------------------------------------------------------
+#    topic:     a little label on the card: math, chess, football,
+#               logic, reading or shapes. The very easy puzzle can have
+#               a different topic from the rest of the day.
+#    choices:   big buttons to tap instead of typing. Plain words:
+#                 choices: [Messi, Haaland, Neymar]
+#               or pictures (an emoji, or a file in img/):
+#                 choices:
+#                   - { text: Elephant, picture: "🐘", hide_text: true }
+#                   - { text: Rook, picture: "img/pieces/wR.svg" }
+#               hide_text: true shows only the picture. The right
+#               button's text must also be in answers:.
+#    word:      a word shown big, for reading puzzles (word: ELEPHANT)
+#    wordsearch: a grid of letters; tap the letters of the word.
+#                 wordsearch:
+#                   word: MAMA
+#                   grid:
+#                     - R V G F
+#                     - M A M A
+#               The word must be in the grid exactly once, across or
+#               down. tools/make_wordsearch.py makes new ones for you.
+#    dots:      join-the-dots: a list of [x, y] points from 0 to 100,
+#               in order. Tap them 1, 2, 3, … and the choices appear
+#               when the picture is finished. Add "close: false" if the
+#               last dot shouldn't join back to dot 1.
 #
 #  TIPS
 #  ----
@@ -29,6 +58,7 @@
 #  * Spaces at the start of lines matter in YAML. Use spaces, never tabs,
 #    and line things up like the examples.
 #  * category must be one of: math, logic, chess, football
+#  * Spare puzzles are at the bottom of this file, ready to swap in.
 #
 #  To test a day before its date, open the site with
 #  ?day=3&preview=1 at the end of the address.
@@ -42,6 +72,15 @@ days:
   - day: 1
     category: math
     title: Warm-up sums
+
+    very_easy:
+      topic: math
+      question: |
+        How many apples altogether?
+        🍎🍎🍎🍎 + 🍎🍎
+      choices: ["5", "6", "7"]
+      answers: ["6"]
+      hint: "Count them all with your finger: 1, 2, 3…"
 
     easy:
       question: |
@@ -70,6 +109,19 @@ days:
     category: chess
     title: Checkmate!
 
+    very_easy:
+      topic: chess
+      question: |
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: r1bqkb1r/pppppppp/8/8/8/8/PPPPPPPP/R1BQKB1R w - - 0 1
+      choices:
+        - { text: King, picture: "img/pieces/wK.svg" }
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+      answers: ["Knight"]
+      hint: Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king.
+
     easy:
       question: |
         White to move. Find checkmate in one move.
@@ -97,6 +149,15 @@ days:
     category: football
     title: Kick-off
 
+    very_easy:
+      topic: football
+      question: |
+        This player wears number 10 for Argentina.
+        Who is he?
+      image: img/shirts/messi.svg
+      choices: [Haaland, Messi, Cristiano Ronaldo]
+      answers: ["Messi"]
+
     easy:
       question: |
         How many players does each team have on the pitch at the start of a match?
@@ -118,196 +179,20 @@ days:
 
   # -------------------------------------------------------------------
   - day: 4
-    category: math
-    title: Fraction fun
-
-    easy:
-      question: |
-        What is $\frac{1}{2} + \frac{1}{4}$?
-      answers: ["3/4", "0.75"]
-      hint: How many quarters are in one half?
-
-    medium:
-      question: |
-        What is $\frac{3}{5}$ of $40$?
-      answers: ["24"]
-      hint: First find $\frac{1}{5}$ of 40, then multiply by 3.
-
-    hard:
-      question: |
-        Work out this division and give your answer as a fraction:
-        $$\frac{2}{3} \div \frac{4}{9}$$
-      answers: ["3/2", "1.5", "1 1/2", "18/12", "6/4"]
-      hint: Dividing by a fraction is the same as multiplying by it flipped upside down.
-
-  # -------------------------------------------------------------------
-  - day: 5
-    category: math
-    title: What comes next?
-
-    easy:
-      question: |
-        What is the next number?
-        $$3,\ 7,\ 11,\ 15,\ \boxed{?}$$
-      answers: ["19"]
-      hint: How much is added each time?
-
-    medium:
-      question: |
-        What is the next number?
-        $$1,\ 1,\ 2,\ 3,\ 5,\ 8,\ \boxed{?}$$
-      answers: ["13"]
-      hint: Look at the two numbers just before each one.
-
-    hard:
-      question: |
-        What is the next number?
-        $$2,\ 6,\ 12,\ 20,\ 30,\ \boxed{?}$$
-      answers: ["42"]
-      hint: Look at the gaps between the numbers. Or try $1 \times 2$, $2 \times 3$, …
-
-  # -------------------------------------------------------------------
-  - day: 6
-    category: math
-    title: Shapes and angles
-
-    easy:
-      question: |
-        A rectangle is 7 cm long and 4 cm wide.
-        What is its perimeter (the distance all the way round) in cm?
-      answers: ["22", "22 cm", "22cm"]
-      hint: There are two long sides and two short sides.
-
-    medium:
-      question: |
-        Two angles of a triangle are $50^\circ$ and $65^\circ$.
-        How many degrees is the third angle?
-      answers: ["65", "65°", "65 degrees"]
-      hint: The three angles of any triangle add up to $180^\circ$.
-
-    hard:
-      question: |
-        A right-angled triangle has two short sides of 9 cm and 12 cm.
-        How long is the longest side, in cm?
-      answers: ["15", "15 cm", "15cm"]
-      hint: |
-        Pythagoras: $a^2 + b^2 = c^2$.
-
-  # -------------------------------------------------------------------
-  - day: 7
-    category: math
-    title: Order matters
-
-    easy:
-      question: |
-        What is $3 + 4 \times 2$?
-      answers: ["11"]
-      hint: Multiply before you add.
-
-    medium:
-      question: |
-        What is $(18 - 6) \div 3 + 2^3$?
-      answers: ["12"]
-      hint: Brackets first, then powers, then divide, then add.
-
-    hard:
-      question: |
-        What is $5 + 3 \times (2^4 - 10) \div 2$?
-      answers: ["14"]
-      hint: |
-        Inside the brackets first: $2^4 = 16$.
-
-  # -------------------------------------------------------------------
-  - day: 8
-    category: math
-    title: Story problems
-
-    easy:
-      question: |
-        Tom has 3 boxes with 12 chocolates in each box.
-        He eats 5 chocolates. How many are left?
-      answers: ["31"]
-      hint: How many chocolates were there to start with?
-
-    medium:
-      question: |
-        A train leaves at 09:45 and arrives at 12:20.
-        How many minutes does the journey take?
-      answers: ["155", "155 minutes", "155 min", "155 mins"]
-      hint: Count up to 10:00 first, then to 12:00, then to 12:20.
-
-    hard:
-      question: |
-        Three whole numbers in a row (like 4, 5, 6) add up to 72.
-        What is the largest of the three?
-      answers: ["25"]
-      hint: The middle number is exactly one third of the total.
-
-  # -------------------------------------------------------------------
-  - day: 9
-    category: math
-    title: Powers and primes
-
-    easy:
-      question: |
-        What is $2^5$?
-      answers: ["32"]
-      hint: |
-        $2^5 = 2 \times 2 \times 2 \times 2 \times 2$
-
-    medium:
-      question: |
-        What is the smallest prime number bigger than 30?
-      answers: ["31"]
-      hint: A prime number can only be divided exactly by 1 and itself.
-
-    hard:
-      question: |
-        What is the last digit of $3^{2026}$?
-      answers: ["9"]
-      hint: |
-        Look at the last digits of $3^1, 3^2, 3^3, 3^4, 3^5, \dots$: 3, 9, 7, 1, 3, …
-        They repeat in a cycle of 4.
-
-  # -------------------------------------------------------------------
-  - day: 10
-    category: math
-    title: Find x
-
-    easy:
-      question: |
-        Solve for $x$:
-        $$x + 9 = 23$$
-      answers: ["14", "x = 14", "x=14"]
-      hint: What do you add to 9 to make 23?
-
-    medium:
-      question: |
-        Solve for $x$:
-        $$4x - 7 = 2x + 9$$
-      answers: ["8", "x = 8", "x=8"]
-      hint: |
-        Take $2x$ away from both sides, then add 7 to both sides.
-
-    hard:
-      question: |
-        Ana is 3 times as old as her brother.
-        In 6 years' time she will be twice as old as him.
-        How old is Ana now?
-      answers: ["18", "18 years", "18 years old"]
-      hint: |
-        Call the brother's age $b$, so Ana is $3b$. In 6 years: $3b + 6 = 2(b + 6)$.
-
-  # ===================================================================
-  #  Days 11–20: "what's missing?" puzzles
-  #  Odd days are number puzzles, even days are picture puzzles.
-  #  The pictures are in img/matrix/ (made by tools/make_matrices.py).
-  # ===================================================================
-
-  # -------------------------------------------------------------------
-  - day: 11
-    category: math
+    category: logic
     title: Number grids
+
+    very_easy:
+      topic: reading
+      question: |
+        Find the word ERIC! Tap its letters.
+      wordsearch:
+        word: ERIC
+        grid:
+          - V U E H
+          - D R R L
+          - S F I D
+          - B G C R
 
     easy:
       question: |
@@ -332,121 +217,433 @@ days:
       hint: One diagonal is complete. What does it add up to?
 
   # -------------------------------------------------------------------
-  - day: 12
+  - day: 5
+    category: math
+    title: What comes next?
+
+    very_easy:
+      topic: shapes
+      question: |
+        What comes next?
+        🔴 🔵 🔴 🔵 🔴 ❓
+      choices:
+        - { text: Red circle, picture: "🔴", hide_text: true }
+        - { text: Green circle, picture: "🟢", hide_text: true }
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+      answers: ["Blue circle"]
+
+    easy:
+      question: |
+        What is the next number?
+        $$3,\ 7,\ 11,\ 15,\ \boxed{?}$$
+      answers: ["19"]
+      hint: How much is added each time?
+
+    medium:
+      question: |
+        What is the next number?
+        $$1,\ 1,\ 2,\ 3,\ 5,\ 8,\ \boxed{?}$$
+      answers: ["13"]
+      hint: Look at the two numbers just before each one.
+
+    hard:
+      question: |
+        What is the next number?
+        $$2,\ 6,\ 12,\ 20,\ 30,\ \boxed{?}$$
+      answers: ["42"]
+      hint: Look at the gaps between the numbers. Or try $1 \times 2$, $2 \times 3$, …
+
+  # -------------------------------------------------------------------
+  - day: 6
+    category: chess
+    title: Forks
+
+    very_easy:
+      topic: math
+      question: |
+        Join the dots from 1 to 10. What did you draw?
+      dots: [[50, 6], [61, 37], [94, 38], [68, 58], [77, 89], [50, 71], [23, 89], [32, 58], [6, 38], [39, 37]]
+      choices:
+        - { text: House, picture: "🏠" }
+        - { text: Star, picture: "⭐" }
+        - { text: Tree, picture: "🎄" }
+      answers: ["Star"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…
+
+    easy:
+      question: |
+        One knight move attacks the black king AND the black queen
+        at the same time. That's called a fork. Find it!
+      fen: 3q3k/ppp3pp/8/4N3/8/8/PPP2PPP/6K1 w - - 0 1
+      answers: ["Nf7+", "Nf7"]
+      hint: Knights jump in an L shape. Which square checks the king on h8?
+
+    medium:
+      question: |
+        Push a pawn so that it attacks BOTH black knights at once.
+      fen: 5rk1/pp3ppp/2n1n3/8/2PP4/8/PP3PPP/5RK1 w - - 0 1
+      answers: ["d5"]
+      hint: Pawns attack diagonally forwards. Which pawn can step in between the two knights?
+
+    hard:
+      question: |
+        Win the black queen! It takes three moves,
+        and the first one looks crazy. What is White's first move?
+      fen: 3q1bk1/ppp2pp1/8/4N3/8/8/PPP2PP1/6KR w - - 0 1
+      answers: ["Rh8+", "Rh8"]
+      hint: Give away your rook with check, so the king has to take it. Then where can the knight jump?
+
+  # -------------------------------------------------------------------
+  - day: 7
+    category: football
+    title: World Cup stories
+
+    very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: ELEPHANT
+      choices:
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Elephant, picture: "🐘", hide_text: true }
+        - { text: Dauphin, picture: "🐬", hide_text: true }
+      answers: ["Elephant"]
+
+    easy:
+      question: |
+        Which country won the 2018 World Cup in Russia?
+      answers: ["France"]
+      hint: Kylian Mbappé was one of their young stars.
+
+    medium:
+      question: |
+        The men's World Cup is played once every how many years?
+      answers: ["4", "four", "4 years", "every 4 years"]
+      hint: After 2022 came 2026, and the next one is 2030.
+
+    hard:
+      question: |
+        Germany won the 2014 World Cup final 1–0 in Rio de Janeiro.
+        Which team did they beat?
+      answers: ["Argentina"]
+      hint: Their captain was Lionel Messi.
+
+  # -------------------------------------------------------------------
+  - day: 8
     category: logic
     title: Shape grids
+
+    very_easy:
+      topic: football
+      question: |
+        Which country has this flag?
+      image: img/flags/switzerland.svg
+      choices: [France, Switzerland, Romania]
+      answers: ["Switzerland"]
 
     easy:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day12-easy.svg
+      image: img/matrix/day8-easy.svg
       answers: ["D"]
       hint: Look at what stays the same along each row, and down each column.
 
     medium:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day12-medium.svg
+      image: img/matrix/day8-medium.svg
       answers: ["B"]
       hint: Every row has one of each shape and one of each colour.
 
     hard:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day12-hard.svg
+      image: img/matrix/day8-hard.svg
       answers: ["E"]
       hint: Count the shapes in each square. Going right adds one. So does going down.
 
   # -------------------------------------------------------------------
-  - day: 13
+  - day: 9
     category: math
-    title: Missing pieces
+    title: Story problems
+
+    very_easy:
+      topic: chess
+      question: |
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: rnbq1bnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQ1BNR w - - 0 1
+      choices:
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+        - { text: Pawn, picture: "img/pieces/wP.svg" }
+        - { text: King, picture: "img/pieces/wK.svg" }
+      answers: ["King"]
+      hint: Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king.
 
     easy:
       question: |
-        Which sign goes in the box: $+$, $-$, $\times$ or $\div$?
-        $$6 \ \boxed{?}\ 3 = 18$$
-      answers: ["×", "x", "*", "times", "multiply", "multiplied by"]
-      hint: Adding gives 9. Try something bigger!
+        Tom has 3 boxes with 12 chocolates in each box.
+        He eats 5 chocolates. How many are left?
+      answers: ["31"]
+      hint: How many chocolates were there to start with?
 
     medium:
       question: |
-        Which digit is missing from this sum?
-        $$\begin{array}{r} 3\,\boxed{?}\,8 \\ +\ 1\,4\,7 \\ \hline 5\,3\,5 \end{array}$$
-      answers: ["8"]
-      hint: Try working out $535 - 147$.
+        A train leaves at 09:45 and arrives at 12:20.
+        How many minutes does the journey take?
+      answers: ["155", "155 minutes", "155 min", "155 mins"]
+      hint: Count up to 10:00 first, then to 12:00, then to 12:20.
 
     hard:
       question: |
-        A two-digit number times 7 gives a three-digit number that
-        starts with 3 and ends with 3. What is the two-digit number?
-        $$\boxed{?}\,\boxed{?} \times 7 = 3\,\square\,3$$
-      answers: ["49"]
-      hint: For the answer to end in 3, what must the two-digit number end in? Look at the 7 times table.
+        Three whole numbers in a row (like 4, 5, 6) add up to 72.
+        What is the largest of the three?
+      answers: ["25"]
+      hint: The middle number is exactly one third of the total.
 
   # -------------------------------------------------------------------
-  - day: 14
+  - day: 10
+    category: chess
+    title: Checkmate in one
+
+    very_easy:
+      topic: reading
+      question: |
+        Find the word MAMA! Tap its letters.
+      wordsearch:
+        word: MAMA
+        grid:
+          - R V G F
+          - A G C R
+          - M A M A
+          - G V G L
+
+    easy:
+      question: |
+        Checkmate in one move!
+        (There are three different ways. Any one counts.)
+      fen: 4k3/Q7/4K3/8/8/8/8/8 w - - 0 1
+      answers: ["Qe7#", "Qe7", "Qe7+", "Qb8#", "Qb8", "Qb8+", "Qa8#", "Qa8", "Qa8+"]
+      hint: The white king can protect the queen, or the queen can trap the king on the back row.
+
+    medium:
+      question: |
+        The black king is squashed in by its own pieces.
+        Checkmate in one move!
+      fen: 6rk/6pp/8/6N1/8/8/5PPP/6K1 w - - 0 1
+      answers: ["Nf7#", "Nf7", "Nf7+"]
+      hint: You can't block a knight's check. This is called a smothered mate.
+
+    hard:
+      question: |
+        Checkmate in one move, with the rook and knight working together.
+      fen: 3r3k/ppp2p1p/5N2/8/8/8/PPP2PP1/6KR w - - 0 1
+      answers: ["Rxh7#", "Rxh7", "Rxh7+", "Rh7#", "Rh7"]
+      hint: The knight on f6 guards g8 and h7. Where can the rook go?
+
+  # -------------------------------------------------------------------
+  - day: 11
+    category: football
+    title: Rules of the game
+
+    very_easy:
+      topic: math
+      question: |
+        How many stars altogether?
+        ⭐⭐⭐ + ⭐⭐⭐⭐⭐
+      choices: ["7", "8", "9"]
+      answers: ["8"]
+      hint: "Count them all with your finger: 1, 2, 3…"
+
+    easy:
+      question: |
+        What colour card does the referee show to send a player off?
+      answers: ["red", "red card", "a red card"]
+      hint: Yellow is only a warning.
+
+    medium:
+      question: |
+        How many minutes does a normal match last,
+        not counting added time or extra time?
+      answers: ["90", "ninety", "90 minutes", "90 min"]
+      hint: There are two halves of 45 minutes.
+
+    hard:
+      question: |
+        In a penalty shoot-out, how many penalties does each team take
+        before it goes to "sudden death"?
+      answers: ["5", "five"]
+      hint: The same as the number of fingers on one hand.
+
+  # -------------------------------------------------------------------
+  - day: 12
     category: logic
     title: Turning and changing
+
+    very_easy:
+      topic: football
+      question: |
+        This player wears number 7 for Portugal.
+        Who is he?
+      image: img/shirts/ronaldo.svg
+      choices: [Cristiano Ronaldo, Mbappé, Messi]
+      answers: ["Cristiano Ronaldo"]
 
     easy:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day14-easy.svg
+      image: img/matrix/day12-easy.svg
       answers: ["C"]
       hint: The arrow turns a quarter turn each step along a row.
 
     medium:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day14-medium.svg
+      image: img/matrix/day12-medium.svg
       answers: ["F"]
       hint: Look at the size going across, and the filling (solid, stripy, empty) in each row.
 
     hard:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day14-hard.svg
+      image: img/matrix/day12-hard.svg
       answers: ["A"]
       hint: |
         Compare the first two squares in a row with the third.
         A dot appears in the third square only if it is in exactly ONE of the first two.
 
   # -------------------------------------------------------------------
-  - day: 15
+  - day: 13
     category: math
-    title: Number pyramids
+    title: Powers and primes
+
+    very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: DAUPHIN
+      choices:
+        - { text: Elephant, picture: "🐘", hide_text: true }
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Dauphin, picture: "🐬", hide_text: true }
+      answers: ["Dauphin"]
 
     easy:
       question: |
-        Each brick is the sum of the two bricks underneath it.
-        What number goes at the top?
-        $$\begin{array}{ccccc} & & \boxed{\ ?\ } & & \\ & \boxed{8} & & \boxed{7} & \\ \boxed{3} & & \boxed{5} & & \boxed{2} \end{array}$$
-      answers: ["15"]
-      hint: Add the two bricks in the middle row.
+        What is $2^5$?
+      answers: ["32"]
+      hint: |
+        $2^5 = 2 \times 2 \times 2 \times 2 \times 2$
 
     medium:
       question: |
-        Each brick is the sum of the two bricks underneath it.
-        What number is missing from the bottom row?
-        $$\begin{array}{ccccc} & & \boxed{24} & & \\ & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & \\ \boxed{4} & & \boxed{\ ?\ } & & \boxed{6} \end{array}$$
-      answers: ["7"]
-      hint: |
-        The middle number is used twice on the way up, so
-        $4 + ? + ? + 6 = 24$.
+        What is the smallest prime number bigger than 30?
+      answers: ["31"]
+      hint: A prime number can only be divided exactly by 1 and itself.
 
     hard:
       question: |
-        Each brick is the sum of the two bricks underneath it.
-        What number is missing from the bottom row?
-        $$\begin{array}{ccccccc} & & & \boxed{30} & & & \\ & & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & & \\ & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & \\ \boxed{2} & & \boxed{\ ?\ } & & \boxed{5} & & \boxed{1} \end{array}$$
-      answers: ["4"]
-      hint: Try a number, build the pyramid up, and see if you get 30. Too big or too small?
+        What is the last digit of $3^{2026}$?
+      answers: ["9"]
+      hint: |
+        Look at the last digits of $3^1, 3^2, 3^3, 3^4, 3^5, \dots$: 3, 9, 7, 1, 3, …
+        They repeat in a cycle of 4.
+
+  # -------------------------------------------------------------------
+  - day: 14
+    category: chess
+    title: Pins and skewers
+
+    very_easy:
+      topic: shapes
+      question: |
+        Which one goes in the ❓ square?
+        🟥 🟥 🟥
+        🟦 🟦 🟦
+        🟩 🟩 ❓
+      choices:
+        - { text: Blue square, picture: "🟦", hide_text: true }
+        - { text: Green square, picture: "🟩", hide_text: true }
+        - { text: Green circle, picture: "🟢", hide_text: true }
+      answers: ["Green square"]
+
+    easy:
+      question: |
+        Give check so that when the king steps away,
+        you can take the queen behind it. That's called a skewer.
+      fen: 4q3/pp6/8/4k3/8/8/5PPP/R5K1 w - - 0 1
+      answers: ["Re1+", "Re1"]
+      hint: The black king and queen are on the same column.
+
+    medium:
+      question: |
+        The black knight can't move, because the queen is hiding behind it.
+        Attack the knight with a pawn and win it!
+      fen: 3q2k1/ppp2pp1/5n2/6B1/4P2P/8/PPP2PP1/5RK1 w - - 0 1
+      answers: ["e5"]
+      hint: If the knight runs away, the bishop takes the queen.
+
+    hard:
+      question: |
+        Win the black queen with one bishop move!
+      fen: 6k1/ppp3pp/8/3q4/8/1P6/P1P2PPP/5BK1 w - - 0 1
+      answers: ["Bc4"]
+      hint: Put the bishop on the same diagonal as the queen and the king. Is the bishop protected there?
+
+  # -------------------------------------------------------------------
+  - day: 15
+    category: football
+    title: Swiss football
+
+    very_easy:
+      topic: chess
+      question: |
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w - - 0 1
+      choices:
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+      answers: ["Queen"]
+      hint: Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king.
+
+    easy:
+      question: |
+        What colour shirts does Switzerland's national team usually wear at home?
+      answers: ["red"]
+      hint: The same colour as the Swiss flag.
+
+    medium:
+      question: |
+        FIFA, which organises the World Cup, has its headquarters
+        in which Swiss city?
+      answers: ["Zurich", "Zürich", "Zuerich"]
+      hint: It's the biggest city in Switzerland.
+
+    hard:
+      question: |
+        Switzerland hosted the World Cup in 1954.
+        In which Swiss city was the final played?
+      answers: ["Bern", "Berne"]
+      hint: It's the Swiss capital. Germany's win there is called the "Miracle of …".
 
   # -------------------------------------------------------------------
   - day: 16
     category: logic
     title: Grow, shrink, count
+
+    very_easy:
+      topic: reading
+      question: |
+        Find the word TATA! Tap its letters.
+      wordsearch:
+        word: TATA
+        grid:
+          - L G T A
+          - T F R V
+          - A V Z U
+          - T A T A
 
     easy:
       question: |
@@ -472,59 +669,166 @@ days:
   # -------------------------------------------------------------------
   - day: 17
     category: math
-    title: Gaps in the pattern
+    title: Find x
+
+    very_easy:
+      topic: football
+      question: |
+        Which country has this flag?
+      image: img/flags/romania.svg
+      choices: [France, Spain, Romania]
+      answers: ["Romania"]
 
     easy:
       question: |
-        What number is missing?
-        $$5,\ 10,\ \boxed{?},\ 20,\ 25$$
-      answers: ["15"]
-      hint: Count in fives.
+        Solve for $x$:
+        $$x + 9 = 23$$
+      answers: ["14", "x = 14", "x=14"]
+      hint: What do you add to 9 to make 23?
 
     medium:
       question: |
-        What number is missing?
-        $$2,\ 5,\ 11,\ 23,\ \boxed{?},\ 95$$
-      answers: ["47"]
-      hint: Each number is double the one before… plus a little bit.
+        Solve for $x$:
+        $$4x - 7 = 2x + 9$$
+      answers: ["8", "x = 8", "x=8"]
+      hint: |
+        Take $2x$ away from both sides, then add 7 to both sides.
 
     hard:
       question: |
-        Each row follows the same rule. What number is missing?
-        $$\begin{array}{|c|c|c|}\hline 5 & 9 & 16 \\ \hline 4 & 7 & 9 \\ \hline 6 & 11 & \boxed{?} \\ \hline\end{array}$$
-      answers: ["25"]
-      hint: Try squaring the first number in each row ($4^2 = 16$).
+        Ana is 3 times as old as her brother.
+        In 6 years' time she will be twice as old as him.
+        How old is Ana now?
+      answers: ["18", "18 years", "18 years old"]
+      hint: |
+        Call the brother's age $b$, so Ana is $3b$. In 6 years: $3b + 6 = 2(b + 6)$.
 
   # -------------------------------------------------------------------
   - day: 18
+    category: chess
+    title: Pawn power
+
+    very_easy:
+      topic: math
+      question: |
+        There are 6 cookies. The dog eats 2!
+        How many cookies are left?
+        🍪🍪🍪🍪🍪🍪
+        🐶 😋 🍪🍪
+      choices: ["3", "4", "5"]
+      answers: ["4"]
+      hint: "Cover 2 cookies with your fingers and count the rest."
+
+    easy:
+      question: |
+        Which move turns the pawn into a new queen?
+      fen: 8/1P5k/7p/8/8/8/5K2/8 w - - 0 1
+      answers: ["b8=Q", "b8Q", "b8=Q+", "b8"]
+      hint: A pawn that reaches the last row can become any piece.
+
+    medium:
+      question: |
+        Making a new queen isn't the best idea here!
+        Which promotion wins the black queen?
+      fen: 8/2q1P1k1/8/8/8/8/6PP/7K w - - 0 1
+      answers: ["e8=N+", "e8=N", "e8N", "e8N+"]
+      hint: A knight on e8 would attack both c7 and g7.
+
+    hard:
+      question: |
+        Neither king can reach the pawns in time.
+        Find the pawn move that makes sure White gets a new queen!
+      fen: 7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1
+      answers: ["b6"]
+      hint: Give away the middle pawn. If axb6, then c6! If cxb6, then a6!
+
+  # -------------------------------------------------------------------
+  - day: 19
+    category: football
+    title: Legends
+
+    very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: SPAIN
+      choices:
+        - { text: France, picture: "img/flags/france.svg", hide_text: true }
+        - { text: Switzerland, picture: "img/flags/switzerland.svg", hide_text: true }
+        - { text: Spain, picture: "img/flags/spain.svg", hide_text: true }
+      answers: ["Spain"]
+
+    easy:
+      question: |
+        What number is on Lionel Messi's shirt when he plays for Argentina?
+      answers: ["10", "ten"]
+      hint: It's the number most famous players want.
+
+    medium:
+      question: |
+        Cristiano Ronaldo has captained which country's national team?
+      answers: ["Portugal"]
+      hint: Its capital is Lisbon.
+
+    hard:
+      question: |
+        Pelé won the World Cup three times with Brazil.
+        Name one of the years he won it.
+      answers: ["1958", "1962", "1970"]
+      hint: The first was in Sweden, when he was only 17.
+
+  # -------------------------------------------------------------------
+  - day: 20
     category: logic
     title: Inside and outside
+
+    very_easy:
+      topic: chess
+      question: |
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: 1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBN1 w - - 0 1
+      choices:
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+        - { text: King, picture: "img/pieces/wK.svg" }
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+      answers: ["Rook"]
+      hint: Each army starts with 8 pawns, 2 rooks (castles), 2 knights (horses), 2 bishops, 1 queen and 1 king.
 
     easy:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day18-easy.svg
+      image: img/matrix/day20-easy.svg
       answers: ["D"]
       hint: Every row and every column has one star of each colour.
 
     medium:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day18-medium.svg
+      image: img/matrix/day20-medium.svg
       answers: ["A"]
       hint: The outside shape depends on the row. The inside shape depends on the column.
 
     hard:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day18-hard.svg
+      image: img/matrix/day20-hard.svg
       answers: ["C"]
       hint: Count the shapes. In each row, first square + second square = third square.
 
   # -------------------------------------------------------------------
-  - day: 19
+  - day: 21
     category: math
     title: Secret symbols
+
+    very_easy:
+      topic: football
+      question: |
+        This player wears number 10 for France.
+        Who is he?
+      image: img/shirts/mbappe.svg
+      choices: [Lewandowski, Lamine Yamal, Mbappé]
+      answers: ["Mbappé"]
 
     easy:
       question: |
@@ -557,29 +861,451 @@ days:
       hint: Try adding all three lines together. How many of each picture do you get?
 
   # -------------------------------------------------------------------
-  - day: 20
+  - day: 22
+    category: chess
+    title: Mate in two
+
+    very_easy:
+      topic: shapes
+      question: |
+        What comes next?
+        🔴 🟦 🔴 🟦 🔴 ❓
+      choices:
+        - { text: Blue circle, picture: "🔵", hide_text: true }
+        - { text: Red square, picture: "🟥", hide_text: true }
+        - { text: Blue square, picture: "🟦", hide_text: true }
+      answers: ["Blue square"]
+
+    easy:
+      question: |
+        Checkmate in two moves. What is White's first move?
+      fen: 3r2k1/pp3ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1
+      answers: ["Re8+", "Re8"]
+      hint: The black king is stuck behind its pawns. Two rooks are stronger than one.
+
+    medium:
+      question: |
+        Checkmate in two moves. What is White's first move?
+      fen: r5k1/pp3ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1
+      answers: ["Qd8+", "Qd8"]
+      hint: Give away your queen! Once the black rook takes it, what can your rook do?
+
+    hard:
+      question: |
+        Checkmate in two moves. What is White's first move?
+      fen: 2kr3r/pp1nqppp/2n5/8/5B2/5Q2/PPP2PPP/5BK1 w - - 0 1
+      answers: ["Qxc6+", "Qxc6"]
+      hint: Give away the queen to open up b7. Then a bishop finishes it. This is called Boden's mate.
+
+  # -------------------------------------------------------------------
+  - day: 23
+    category: football
+    title: Big tournaments
+
+    very_easy:
+      topic: reading
+      question: |
+        Find the word DANIEL! Tap its letters.
+      wordsearch:
+        word: DANIEL
+        grid:
+          - S V G Z C D
+          - G H V B G A
+          - T T E I P N
+          - L S V A F I
+          - O K H P A E
+          - L L V E K L
+
+    easy:
+      question: |
+        How many goals are there on a football pitch?
+      image: img/pitch.svg
+      answers: ["2", "two"]
+      hint: One at each end.
+
+    medium:
+      question: |
+        Which country won Euro 2024, with 17-year-old Lamine Yamal in the team?
+      answers: ["Spain"]
+      hint: They beat England 2–1 in the final in Berlin.
+
+    hard:
+      question: |
+        How many teams played at the 2026 World Cup
+        in Canada, Mexico and the USA?
+      answers: ["48", "forty-eight", "forty eight"]
+      hint: It was the first World Cup with more than 32 teams. Half as many again!
+
+  # -------------------------------------------------------------------
+  - day: 24
     category: logic
     title: On the move
+
+    very_easy:
+      topic: math
+      question: |
+        Join the dots from 1 to 15. What did you draw?
+      dots: [[50, 4], [68, 30], [58, 27], [78, 55], [64, 51], [90, 80], [58, 80], [58, 96], [42, 96], [42, 80], [10, 80], [36, 51], [22, 55], [42, 27], [32, 30]]
+      choices:
+        - { text: Star, picture: "⭐" }
+        - { text: Fish, picture: "🐟" }
+        - { text: Christmas tree, picture: "🎄" }
+      answers: ["Christmas tree"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…
 
     easy:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day20-easy.svg
+      image: img/matrix/day24-easy.svg
       answers: ["A"]
       hint: Read the squares like a book, left to right, then the next row. The blue corner moves around clockwise.
 
     medium:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day20-medium.svg
+      image: img/matrix/day24-medium.svg
       answers: ["E"]
       hint: Think about mixing paint. Red and yellow make orange…
 
     hard:
       question: |
         Which picture (A to F) goes in the empty square?
-      image: img/matrix/day20-hard.svg
+      image: img/matrix/day24-hard.svg
       answers: ["D"]
       hint: |
         Read the squares like a book. The red dot moves one step clockwise around the edge each time.
         What does the blue dot do?
+
+
+# =====================================================================
+#  SPARE PUZZLES: not on the calendar. The site ignores everything
+#  below this line. To use one, copy it up into "days:" above.
+# =====================================================================
+
+spare_days:
+
+  # -------------------------------------------------------------------
+  - day: 4   # (was day 4; change this number when you move it)
+    category: math
+    title: Fraction fun
+
+    easy:
+      question: |
+        What is $\frac{1}{2} + \frac{1}{4}$?
+      answers: ["3/4", "0.75"]
+      hint: How many quarters are in one half?
+
+    medium:
+      question: |
+        What is $\frac{3}{5}$ of $40$?
+      answers: ["24"]
+      hint: First find $\frac{1}{5}$ of 40, then multiply by 3.
+
+    hard:
+      question: |
+        Work out this division and give your answer as a fraction:
+        $$\frac{2}{3} \div \frac{4}{9}$$
+      answers: ["3/2", "1.5", "1 1/2", "18/12", "6/4"]
+      hint: Dividing by a fraction is the same as multiplying by it flipped upside down.
+
+  # -------------------------------------------------------------------
+  - day: 6   # (was day 6; change this number when you move it)
+    category: math
+    title: Shapes and angles
+
+    easy:
+      question: |
+        A rectangle is 7 cm long and 4 cm wide.
+        What is its perimeter (the distance all the way round) in cm?
+      answers: ["22", "22 cm", "22cm"]
+      hint: There are two long sides and two short sides.
+
+    medium:
+      question: |
+        Two angles of a triangle are $50^\circ$ and $65^\circ$.
+        How many degrees is the third angle?
+      answers: ["65", "65°", "65 degrees"]
+      hint: The three angles of any triangle add up to $180^\circ$.
+
+    hard:
+      question: |
+        A right-angled triangle has two short sides of 9 cm and 12 cm.
+        How long is the longest side, in cm?
+      answers: ["15", "15 cm", "15cm"]
+      hint: |
+        Pythagoras: $a^2 + b^2 = c^2$.
+
+  # -------------------------------------------------------------------
+  - day: 7   # (was day 7; change this number when you move it)
+    category: math
+    title: Order matters
+
+    easy:
+      question: |
+        What is $3 + 4 \times 2$?
+      answers: ["11"]
+      hint: Multiply before you add.
+
+    medium:
+      question: |
+        What is $(18 - 6) \div 3 + 2^3$?
+      answers: ["12"]
+      hint: Brackets first, then powers, then divide, then add.
+
+    hard:
+      question: |
+        What is $5 + 3 \times (2^4 - 10) \div 2$?
+      answers: ["14"]
+      hint: |
+        Inside the brackets first: $2^4 = 16$.
+
+  # -------------------------------------------------------------------
+  - day: 13   # (was day 13; change this number when you move it)
+    category: math
+    title: Missing pieces
+
+    easy:
+      question: |
+        Which sign goes in the box: $+$, $-$, $\times$ or $\div$?
+        $$6 \ \boxed{?}\ 3 = 18$$
+      answers: ["×", "x", "*", "times", "multiply", "multiplied by"]
+      hint: Adding gives 9. Try something bigger!
+
+    medium:
+      question: |
+        Which digit is missing from this sum?
+        $$\begin{array}{r} 3\,\boxed{?}\,8 \\ +\ 1\,4\,7 \\ \hline 5\,3\,5 \end{array}$$
+      answers: ["8"]
+      hint: Try working out $535 - 147$.
+
+    hard:
+      question: |
+        A two-digit number times 7 gives a three-digit number that
+        starts with 3 and ends with 3. What is the two-digit number?
+        $$\boxed{?}\,\boxed{?} \times 7 = 3\,\square\,3$$
+      answers: ["49"]
+      hint: For the answer to end in 3, what must the two-digit number end in? Look at the 7 times table.
+
+  # -------------------------------------------------------------------
+  - day: 15   # (was day 15; change this number when you move it)
+    category: math
+    title: Number pyramids
+
+    easy:
+      question: |
+        Each brick is the sum of the two bricks underneath it.
+        What number goes at the top?
+        $$\begin{array}{ccccc} & & \boxed{\ ?\ } & & \\ & \boxed{8} & & \boxed{7} & \\ \boxed{3} & & \boxed{5} & & \boxed{2} \end{array}$$
+      answers: ["15"]
+      hint: Add the two bricks in the middle row.
+
+    medium:
+      question: |
+        Each brick is the sum of the two bricks underneath it.
+        What number is missing from the bottom row?
+        $$\begin{array}{ccccc} & & \boxed{24} & & \\ & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & \\ \boxed{4} & & \boxed{\ ?\ } & & \boxed{6} \end{array}$$
+      answers: ["7"]
+      hint: |
+        The middle number is used twice on the way up, so
+        $4 + ? + ? + 6 = 24$.
+
+    hard:
+      question: |
+        Each brick is the sum of the two bricks underneath it.
+        What number is missing from the bottom row?
+        $$\begin{array}{ccccccc} & & & \boxed{30} & & & \\ & & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & & \\ & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & & \boxed{\phantom{00}} & \\ \boxed{2} & & \boxed{\ ?\ } & & \boxed{5} & & \boxed{1} \end{array}$$
+      answers: ["4"]
+      hint: Try a number, build the pyramid up, and see if you get 30. Too big or too small?
+
+  # -------------------------------------------------------------------
+  - day: 17   # (was day 17; change this number when you move it)
+    category: math
+    title: Gaps in the pattern
+
+    easy:
+      question: |
+        What number is missing?
+        $$5,\ 10,\ \boxed{?},\ 20,\ 25$$
+      answers: ["15"]
+      hint: Count in fives.
+
+    medium:
+      question: |
+        What number is missing?
+        $$2,\ 5,\ 11,\ 23,\ \boxed{?},\ 95$$
+      answers: ["47"]
+      hint: Each number is double the one before… plus a little bit.
+
+    hard:
+      question: |
+        Each row follows the same rule. What number is missing?
+        $$\begin{array}{|c|c|c|}\hline 5 & 9 & 16 \\ \hline 4 & 7 & 9 \\ \hline 6 & 11 & \boxed{?} \\ \hline\end{array}$$
+      answers: ["25"]
+      hint: Try squaring the first number in each row ($4^2 = 16$).
+
+spare_very_easy:
+
+  # Swap any of these into a day: copy it, paste it over that day's
+  # very_easy: block, and keep the indentation the same.
+
+  - very_easy:
+      topic: chess
+      question: |
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: rn1qk1nr/pppppppp/8/8/8/8/PPPPPPPP/RN1QK1NR w - - 0 1
+      choices:
+        - { text: Bishop, picture: "img/pieces/wB.svg" }
+        - { text: Rook, picture: "img/pieces/wR.svg" }
+        - { text: Queen, picture: "img/pieces/wQ.svg" }
+      answers: ["Bishop"]
+
+  - very_easy:
+      topic: chess
+      question: |
+        Look at the board! Some pieces are missing.
+        Which ones?
+      fen: rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w - - 0 1
+      choices:
+        - { text: Knight, picture: "img/pieces/wN.svg" }
+        - { text: Pawn, picture: "img/pieces/wP.svg" }
+        - { text: King, picture: "img/pieces/wK.svg" }
+      answers: ["Pawn"]
+
+  - very_easy:
+      topic: football
+      question: |
+        This player wears number 10 for Brazil.
+        Who is he?
+      image: img/shirts/neymar.svg
+      choices: [Neymar, Haaland, Messi]
+      answers: ["Neymar"]
+
+  - very_easy:
+      topic: football
+      question: |
+        This player wears number 9 for Norway.
+        Who is he?
+      image: img/shirts/haaland.svg
+      choices: [Lewandowski, Haaland, Neymar]
+      answers: ["Haaland"]
+
+  - very_easy:
+      topic: football
+      question: |
+        This young player wears number 19 for Spain.
+        Who is he?
+      image: img/shirts/yamal.svg
+      choices: [Lamine Yamal, Cristiano Ronaldo, Mbappé]
+      answers: ["Lamine Yamal"]
+
+  - very_easy:
+      topic: football
+      question: |
+        This player wears number 9 for Poland.
+        Who is he?
+      image: img/shirts/lewandowski.svg
+      choices: [Haaland, Lewandowski, Messi]
+      answers: ["Lewandowski"]
+
+  - very_easy:
+      topic: football
+      question: |
+        Which country has this flag?
+      image: img/flags/argentina.svg
+      choices: [Spain, Argentina, France]
+      answers: ["Argentina"]
+
+  - very_easy:
+      topic: football
+      question: |
+        Which country has this flag?
+      image: img/flags/france.svg
+      choices: [Romania, Switzerland, France]
+      answers: ["France"]
+
+  - very_easy:
+      topic: football
+      question: |
+        Which country has this flag?
+      image: img/flags/spain.svg
+      choices: [Spain, Germany, Argentina]
+      answers: ["Spain"]
+
+  - very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: BANANA
+      choices:
+        - { text: Banana, picture: "🍌", hide_text: true }
+        - { text: Dauphin, picture: "🐬", hide_text: true }
+        - { text: Elephant, picture: "🐘", hide_text: true }
+      answers: ["Banana"]
+
+  - very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: GERMANY
+      choices:
+        - { text: Romania, picture: "img/flags/romania.svg", hide_text: true }
+        - { text: Germany, picture: "img/flags/germany.svg", hide_text: true }
+        - { text: France, picture: "img/flags/france.svg", hide_text: true }
+      answers: ["Germany"]
+
+  - very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: FRANCE
+      choices:
+        - { text: France, picture: "img/flags/france.svg", hide_text: true }
+        - { text: Spain, picture: "img/flags/spain.svg", hide_text: true }
+        - { text: Germany, picture: "img/flags/germany.svg", hide_text: true }
+      answers: ["France"]
+
+  - very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: ROMANIA
+      choices:
+        - { text: Argentina, picture: "img/flags/argentina.svg", hide_text: true }
+        - { text: Switzerland, picture: "img/flags/switzerland.svg", hide_text: true }
+        - { text: Romania, picture: "img/flags/romania.svg", hide_text: true }
+      answers: ["Romania"]
+
+  - very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: SWITZERLAND
+      choices:
+        - { text: Switzerland, picture: "img/flags/switzerland.svg", hide_text: true }
+        - { text: Germany, picture: "img/flags/germany.svg", hide_text: true }
+        - { text: Spain, picture: "img/flags/spain.svg", hide_text: true }
+      answers: ["Switzerland"]
+
+  - very_easy:
+      topic: reading
+      question: |
+        Read the word. Which picture is it?
+      word: ARGENTINA
+      choices:
+        - { text: France, picture: "img/flags/france.svg", hide_text: true }
+        - { text: Argentina, picture: "img/flags/argentina.svg", hide_text: true }
+        - { text: Romania, picture: "img/flags/romania.svg", hide_text: true }
+      answers: ["Argentina"]
+
+  - very_easy:
+      topic: math
+      question: |
+        Join the dots from 1 to 11. What did you draw?
+      dots: [[50, 8], [90, 44], [80, 44], [80, 92], [58, 92], [58, 66], [42, 66], [42, 92], [20, 92], [20, 44], [10, 44]]
+      choices:
+        - { text: Christmas tree, picture: "🎄" }
+        - { text: House, picture: "🏠" }
+        - { text: Star, picture: "⭐" }
+      answers: ["House"]
+      hint: Start at the red dot (number 1), then tap 2, 3, 4…

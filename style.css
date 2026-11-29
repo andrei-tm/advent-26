@@ -345,6 +345,108 @@ a.door:focus-visible { border-color: var(--gold); }
   font-weight: 700;
 }
 
+/* ---------- the "very easy" level ---------- */
+
+.level--very_easy { --level: #3d9be0; }
+.level--very_easy .question { font-size: 1.45rem; line-height: 1.6; }
+
+.level-name { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.level-topic {
+  font-family: var(--font-body);
+  font-size: .85rem;
+  font-weight: 700;
+  background: #e7eef8;
+  color: var(--ink-soft);
+  padding: 2px 10px;
+  border-radius: 99px;
+}
+
+/* picture buttons */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.choices[hidden] { display: none; }
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 72px;
+  padding: 10px 8px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid #d9d0bd;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #d9d0bd;
+  transition: transform .1s ease;
+}
+.choice:hover:not(:disabled) { border-color: var(--level); }
+.choice:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #d9d0bd; }
+.choice:disabled { cursor: default; }
+.choice-emoji { font-size: 2.8rem; line-height: 1.1; }
+.choice-image { width: 100%; max-width: 120px; height: auto; border-radius: 6px; }
+.choice--wrong { opacity: .35; }
+.choice--right { border-color: var(--right); box-shadow: 0 4px 0 var(--right); background: #e9f6ee; }
+
+/* word search, and the big word in reading puzzles */
+.read-word { text-align: center; margin-top: 10px; }
+.wordsearch { margin-top: 10px; text-align: center; }
+.wordsearch-word {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 18px;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  background: #fff4cf;
+  border: 2px dashed var(--gold);
+  border-radius: 12px;
+}
+.wordsearch-grid {
+  display: grid;
+  gap: 6px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+.ws-cell {
+  aspect-ratio: 1;
+  font: inherit;
+  font-size: clamp(1.4rem, 7vw, 2rem);
+  font-weight: 800;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid #d9d0bd;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 0;
+}
+.ws-cell--picked { background: #ffe7a3; border-color: var(--gold); }
+.ws-cell--found { background: var(--right); border-color: var(--right); color: #fff; }
+
+/* join the dots */
+.dots-wrap { max-width: 380px; margin: 10px auto 0; }
+.dots { width: 100%; height: auto; display: block; background: #fff; border-radius: 12px; touch-action: manipulation; }
+.dot { cursor: pointer; }
+.dot-hit { fill: transparent; }
+.dot-point { fill: var(--ink); }
+.dot-label { font-size: 4.6px; font-weight: 800; fill: var(--ink-soft); text-anchor: middle; font-family: var(--font-body); }
+.dot--done .dot-point { fill: var(--level); }
+.dot--next .dot-point { fill: var(--wrong); r: 2.6px; }
+.dot--next .dot-label { fill: var(--wrong); font-size: 5.6px; }
+.dot--oops { animation: oops .4s; }
+@keyframes oops { 50% { opacity: .2; } }
+.dots-line { fill: none; stroke: var(--level); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.dots-shape { fill: transparent; transition: fill .6s ease; }
+.dots-wrap--done .dots-shape { fill: #cfe6f8; }
+
 /* wrong-answer wobble */
 .shake { animation: shake .35s; }
 @keyframes shake {

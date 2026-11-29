@@ -1,6 +1,7 @@
 # Advent Puzzles 2026
 
-A 24-door advent calendar of puzzles (maths, logic, chess, football), served by
+A 24-door advent calendar of puzzles (maths, chess, football, logic, taking
+turns), each in four levels from "very easy" to "hard", served by
 GitHub Pages at **https://andrei-tm.github.io/advent-26/**.
 
 Plain HTML, CSS and JavaScript. Nothing to build or install.
@@ -37,6 +38,16 @@ format, and days 1–3 are worked examples. In short:
 Answers ignore capital letters and extra spaces. List every spelling you want
 to accept.
 
+### The very easy level
+
+Each day also has a `very_easy:` puzzle for the youngest players. No typing:
+they tap big picture buttons (`choices:`), tap the letters of a word in a grid
+(`wordsearch:`), or join the dots (`dots:`). The top of `questions.yaml`
+shows how each one works, and `topic:` puts a little label on the card
+(reading, shapes, maths, chess or football).
+
+Spare puzzles, ready to swap in, are at the bottom of `questions.yaml`.
+
 You can edit `questions.yaml` straight on github.com (open the file and click
 the pencil). The site updates about a minute after you save. If something is
 wrong in the file, the page shows a message saying which line.
@@ -71,8 +82,11 @@ Then open http://localhost:8000.
 | `app.js` | The calendar and answer-checking logic (commented) |
 | `style.css` | Colours and layout |
 | `img/` | Pictures for questions, and the chess pieces |
-| `img/matrix/` | The colour-and-shape grid puzzles for days 12–20 |
+| `img/matrix/` | The colour-and-shape grid puzzles for days 8, 12, 16, 20 and 24 |
+| `img/flags/`, `img/shirts/` | Flags and football shirts for the very easy puzzles |
 | `tools/make_matrices.py` | Optional: redraws the grid puzzles (`python3 tools/make_matrices.py`) and prints each answer letter |
+| `tools/make_pictures.py` | Optional: redraws the flags and shirts, or adds new ones |
+| `tools/make_wordsearch.py` | Optional: makes a new word search, e.g. `python3 tools/make_wordsearch.py MAMA 4` |
 
 Libraries: [js-yaml](https://github.com/nodeca/js-yaml),
 [KaTeX](https://katex.org), [chessboard.js](https://chessboardjs.com) (with
